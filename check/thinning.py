@@ -111,5 +111,5 @@ for n,k in ((6,500),(7,200),(8,70),(9,20)):
             col={(i,j,l):int((P[j][0]-P[i][0])*(P[l][1]-P[i][1])>(P[j][1]-P[i][1])*(P[l][0]-P[i][0])) for i,j,l in T}
         run(col,n,n<=7)
 print('random colourings and point sets on 6-9:',tests-t0,'violations',bad-b0,'| random subsets checked:',deep_sets)
-print('the bound in the remark after Lemma 6 also holds and is smaller in',sharper[0],'cases')
+print('the bound in the remark after Lemma 6 is part of this test; it was smaller in',sharper[0],'cases, counting the smaller sets in the recursion')
 sys.exit(bad>0)

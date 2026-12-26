@@ -32,9 +32,9 @@ lake build
 
 The build prints the axioms behind each theorem. They should be `propext`, `Classical.choice` and `Quot.sound`, the standard three. `lake env leanchecker Thinning` checks the compiled proof again with Lean's kernel.
 
-Lean covers the theorem and its consequences for colourings. It does not cover the packing results for points in the plane (Section 4), the example with three colours, the existence of the extremal point sets, and the remarks.
+Lean covers the theorem and its consequences for colourings. It does not cover the packing results for points in the plane (Section 4), the results for three and more colours (Section 5), the existence of the extremal point sets, and the remarks.
 
-The tests are separate programs with exact arithmetic. They need Python 3 and a C++ compiler. From the top folder, `sh check/all.sh` runs all of them and compares the result with `check/output.txt`.
+The tests are separate programs with exact arithmetic. They need Python 3 and a C++ compiler. From the top folder, `sh check/all.sh` runs all of them and compares the result with `check/output.txt`. A second set of programs in [check/second](check/second), written by another agent, repeats the tests with other methods: `sh check/second/all.sh`. It needs Python 3.9 or later.
 
 ```sh
 python3 check/thinning.py     # the theorem and the lemma behind it, about 10 seconds

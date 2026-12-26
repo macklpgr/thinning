@@ -85,7 +85,7 @@ Let $|V|\ge2$. Some set of at most
 vertices meets every longest positive path.
 \end{corollary}
 
-If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there need not be such levels: if $|V|=3$ and the triple is negative, then $C=1$ and every pair is a longest positive path, so two levels are not enough. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It does not give the bound of Corollary~\ref{hit} for the size of the set. For points on a lacunary spiral, where the paths are replaced by chains of rays, at most $s$ rays meet all chains with $s$ rays if $s$ is the largest number of rays in a chain \cite[Theorem~2]{spirals}.
+If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there need not be such levels: if $|V|=3$ and the triple is negative, then $C=1$ and every pair is a longest positive path, but $V$ cannot be split into two levels such that each pair has one vertex in each. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It does not give the bound of Corollary~\ref{hit} for the size of the set. For points on a lacunary spiral, where the paths are replaced by chains of rays, some set of at most $s$ rays meets all chains with $s$ rays, where $s$ is the largest number of rays in a chain \cite[Theorem~2]{spirals}.
 
 The last consequence concerns colourings that are almost as large as possible.
 
@@ -196,7 +196,7 @@ Now reverse the order of $V$. The labels $t_x$ become $C+D-t_x$, so the same two
 \end{proof}
 
 \begin{remark}
-The proof uses the number $d(v)$ only for edges $e$ at $v$ that lie on a longest positive path, in the form $\ell'_e+r'_e+1\le d(v)$. So $d(v)$ can be replaced by $d^*(v)$, the largest number of edges of a negative path that contains such an edge $e$. With the same change Corollary~\ref{hit} holds with $d^*(v)$ in place of $d(v)$, which can be smaller.
+The proof uses the number $d(v)$ only for edges $e$ at $v$ that lie on a longest positive path, in the form $\ell'_e+r'_e+1\le d(v)$. So in the bound for $\Prob(v\in P)$ the number $d(v)$ can be replaced by $d^*(v)$, the largest number of edges of a negative path that contains such an edge $e$ as a step. In the bound for $\Prob(v\in Q)$ one can replace $c(v)$ in the same way. Hence Corollary~\ref{hit} holds with $d^*(v)$ in place of $d(v)$, which can be smaller.
 \end{remark}
 
 \section{Proof of Theorem~\ref{main}}\label{proof}
@@ -223,7 +223,7 @@ Every subset of $R$ has the required bounds on its paths. So we may delete each 
 For the last statement let $c,d\ge1$ and take a set of $\B(c,d)$ points in the plane whose cups have at most $c$ edges and whose caps have at most $d$ edges \cite{ES35}. By Corollary~\ref{lym} every term of the sum there equals $\B(c,d)^{-1}$. Since $c,d\ge1$, the number $\B(c',d')$ is smaller than $\B(c,d)$ if $c'\le c$, $d'\le d$ and $(c',d')\ne(c,d)$, so $c(v)=c$ and $d(v)=d$ for every $v$. A set whose cups have at most $a$ and whose caps have at most $b$ edges contains at most $\B(\min(a,c),\min(b,d))$ of the points. Hence the average of $\Prob(v\in R)$ over all points is at most $\rho(c,d)$ for every such random subset, and if no probability is smaller than $\rho(c,d)$, then all of them are equal to it.\qed
 
 \begin{remark}
-For given weights $w(v)\ge0$, one can choose in each step the threshold that keeps the largest value of $\sum_vw(v)\rho(c(v),d(v))$, computed in the remaining set. This finds a set as in Corollary~\ref{weights} in polynomial time. It is enough to try one threshold between any two consecutive labels. These are at most $\binom{|V|}2+1$ in a step, and there are at most $C+D$ steps. Negative weights can be replaced by $0$ if one removes their vertices from the result.
+For given weights $w(v)\ge0$, one can choose in each step the threshold that keeps the largest value of $\sum_vw(v)\rho(c(v),d(v))$, computed in the remaining set. This finds a set as in Corollary~\ref{weights} in polynomial time. It is enough to try one threshold between any two consecutive numbers among the labels, $0$ and $C+D$. These are at most $\binom{|V|}2+1$ in a step, and there are at most $C+D$ steps. Negative weights can be replaced by $0$ if one removes their vertices from the result.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{hit}]
@@ -334,7 +334,7 @@ Let $|V|\ge2$. Is $\sum_{v\in V}J(c_1(v),\dots,c_q(v))^{-1}\le1$ for every colou
 \end{question}
 
 \begin{proposition}\label{six}
-The answer is yes if $|V|\le6$, for every number of colours.
+The answer is yes if $2\le|V|\le6$, for every number of colours.
 \end{proposition}
 
 \begin{proof}
@@ -408,7 +408,7 @@ The question about the sum remains open for $|V|\ge7$. One cannot simply use thr
 
 Theorem~\ref{main} with the exact probabilities \eqref{prob}, Corollaries~\ref{lym}, \ref{weights}, \ref{hit} and \ref{oneshort}, and the fact that \eqref{prob} is best possible for every colouring with $\B(c,d)$ vertices and paths of at most $c$ and $d$ edges, where $c,d\ge1$, are proved in Lean~4 with Mathlib. Lemma~\ref{step} is proved in the form that there are random disjoint sets $P$ and $Q$ with the stated properties. The formal definitions of path, $c$ and $d$ are the ones above. Probabilities are finite sums of rational numbers, and the random threshold is replaced by a uniform choice from finitely many. The proof uses only the three standard axioms of Lean and no compiled computation. Not formalized are the existence of a planar point set with $\B(c,d)$ points, which is the theorem of \cite{ES35}, the results of Sections~\ref{pack} and~\ref{more}, the remarks, and the statements in the text after Corollaries~\ref{hit} and~\ref{oneshort}.
 
-Separately, we tested the results by computer, with exact arithmetic unless we say otherwise. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For all colourings on at most $7$ vertices among these, and for one random pair $a,b$ each, it also computes the distribution of $R$ before the last deletion and checks that no probability is smaller than \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Corollary~\ref{packhit}, Corollary~\ref{extremal}, the remark on levels, and Theorem~\ref{list} except for the statement on prices, which it checks for $j=C-1$ only. Two more programs compute the sum in Section~\ref{more} for all colourings with three colours on at most $6$ vertices and check Theorem~\ref{three}. The first of them uses floating-point numbers, and exact fractions when a sum is close to $1$. No violation was found. None of the proofs depends on a program.
+Separately, we tested the results by computer, with exact arithmetic unless we say otherwise. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For all colourings on at most $7$ vertices among these, and for one random pair $a,b$ each, it also computes the distribution of $R$ before the last deletion and checks that no probability is smaller than \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Corollary~\ref{packhit}, Corollary~\ref{extremal}, the remark on levels, and Theorem~\ref{list} except for the statement on prices, which it checks for $j=C-1$ only. Two more programs compute the sum in Section~\ref{more} for all colourings with three colours on at most $6$ vertices and check Theorem~\ref{three}. The first of them uses floating-point numbers, and exact fractions when a sum is close to $1$. A second set of programs, written by another agent, repeats these tests with other methods. It also checks the prices for all $j$ and Proposition~\ref{six} for any number of colours. No violation was found. None of the proofs depends on a program.
 
 The code is at \url{https://github.com/macklpgr/thinning}.
 

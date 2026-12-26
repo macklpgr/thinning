@@ -1,0 +1,31 @@
+Theorem 1: 1083 colourings, 15561 linear programs, 230 with one probability raised, 0 violations
+Corollaries 2, 4, 5: 2577 colourings, 0 violations, sum equal to 1 in 42
+remark after Lemma 6: bound smaller in 3748 of 5154 cases, smaller after rounding down in 1238, attained in 163
+controls, false variants of Corollaries 2, 4, 5 fail in 18, 601, 16 cases
+Theorem 7, random points: 383 sets with 2-9 points, 3941 price systems, 67 sets with B(C,D) points, 0 violations
+control: 2792 price systems with one unit less, all fail
+levels: F is larger than the number of pairs for some r in 317 sets
+Corollary 9, C=1 D=4: 5 points, 4 entries 1 and 1 entries -4
+Corollary 9, C=2 D=2: 6 points, 3 entries 2 and 3 entries -2
+Corollary 9, C=3 D=2: 10 points, 4 entries 3 and 6 entries -2
+Corollary 9, C=2 D=3: 10 points, 6 entries 2 and 4 entries -3
+Corollary 9, C=4 D=2: 15 points, 5 entries 4 and 10 entries -2
+Corollary 9, C=3 D=3: 20 points, 10 entries 3 and 10 entries -3
+Figure 2: [2, 2, 2, -2, -2, -2]
+example with m=2: longest cups 2 edges, all through the origin: True, compatible: 2
+example with m=3: longest cups 2 edges, all through the origin: True, compatible: 3
+example with m=4: longest cups 2 edges, all through the origin: True, compatible: 4
+violations in total: 0
+Theorem 12: 91 digits from main.tex, [120, 126, 118] triples of each colour, all conditions hold: True
+sets without a red triple: 204 with 4 vertices, 0 with 5 vertices; small tables in the proof correct: True
+control: 80 of 91 tables with one digit k replaced by 9-k fail
+Proposition 11, 4 vertices: 15 colourings, sum above 1: 0, equal to 1: 1; control with J-1: above 1 for 3
+Proposition 11, 5 vertices: 115975 colourings, sum above 1: 0, equal to 1: 1; control with J-1: above 1 for 1
+Proposition 11, 6 vertices, all triples at vertex 1 in one colour: 678570 colourings, sum above 1: 0, equal to 1: 1; control with J-1: above 1 for 1
+Proposition 11, 6 vertices, all triples at vertex 2 in one colour: 678570 colourings, sum above 1: 0, equal to 1: 1; control with J-1: above 1 for 1
+Proposition 11, 6 vertices, all triples at vertex 3 in one colour: 678570 colourings, sum above 1: 0, equal to 1: 1; control with J-1: above 1 for 1
+n=3: 1 colourings up to renaming, sum above 1: 0, equal to 1: 1 (with 1, 2, 3 colours: 1, 0, 0), next largest sum 0.000000000
+n=4: 14 colourings up to renaming, sum above 1: 0, equal to 1: 1 (with 1, 2, 3 colours: 1, 0, 0), next largest sum 0.833333333
+n=5: 9842 colourings up to renaming, sum above 1: 0, equal to 1: 1 (with 1, 2, 3 colours: 1, 0, 0), next largest sum 0.833333333
+control: with J(a,b,1) in place of J(a,b,c) the sum exceeds 1 for 193 colourings
+n=6: 581130734 colourings up to renaming, sum above 1: 0, equal to 1: 33 (with 1, 2, 3 colours: 1, 32, 0), next largest sum 0.800000000
