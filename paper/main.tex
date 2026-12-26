@@ -93,7 +93,7 @@ The last consequence concerns colourings that are almost as large as possible.
 If $|V|\ge\B(C,D)-1$, then $c(v)=C$ and $d(v)=D$ for every $v\in V$.
 \end{corollary}
 
-In Section~\ref{pack} we return to points in the plane and pack as many cups as possible into a set without conflicts. The holes in such a packing are caps, and this leads to a duality of the kind that Greene and Kleitman \cite{G,GK} found for chains and antichains. The result is one list of integers for each point set. Its largest entries describe the cups and its smallest entries the caps. In Section~\ref{more} we give a colouring of the triples of $14$ vertices which shows that Theorem~\ref{main} has no analogue of this form for three colours.
+In Section~\ref{pack} we return to points in the plane and pack as many cups as possible into a set without conflicts. The holes in such a packing are caps, and this leads to a duality of the kind that Greene and Kleitman \cite{G,GK} found for chains and antichains. Gansner \cite{Gansner} proved such a theorem for the paths in every acyclic directed graph. It would apply to cups that do not use the same pair twice, while our cups must not meet at the same time. The result is one list of integers for each point set. Its largest entries describe the cups and its smallest entries the caps. In Section~\ref{more} we give a colouring of the triples of $14$ vertices which shows that Theorem~\ref{main} has no analogue of this form for three colours.
 
 None of the results here improves the known bounds for convex polygons.
 
@@ -320,7 +320,7 @@ A set of gaps that meets all longest cups contains at least $\B(C,D)-\B(C-1,D)=\
 Figure~\ref{walkers} shows an example with $n=\B(2,2)=6$ and $\lambda=(2,2,2,-2,-2,-2)$.
 
 \begin{remark}
-Theorem~\ref{list} contains a known fact about levels. Order the points by $y-tx$. As $t$ increases, $p_i$ and $p_j$ change places at $t=\sigma_{ij}$, where they are neighbours in the order. Let $r$ walkers start at the $r$ lowest points, and let them jump whenever they can. Then they always occupy the $r$ lowest points, and they jump exactly at the pairs $ij$ whose line has $r-1$ points below it. Hence there are at most $F(r)\le\min(rC,(n-r)D)$ such pairs. The covering of a level by convex and concave chains that appears here is used in the study of $k$-sets \cite{AACS,Dey}. In general $F(r)$ is larger than the number of these pairs.
+Theorem~\ref{list} contains a known fact about levels. Order the points by $y-tx$. As $t$ increases, $p_i$ and $p_j$ change places at $t=\sigma_{ij}$, where they are neighbours in the order. Let $r$ walkers start at the $r$ lowest points, and let them jump whenever they can. Then they always occupy the $r$ lowest points, and they jump exactly at the pairs $ij$ whose line has $r-1$ points below it. Hence there are at most $F(r)\le\min(rC,(n-r)D)$ such pairs. So the pairs of this level split into $r$ cups, some of which may have no edge, and the free places split them into $n-r$ caps. Both statements are known and are used in the study of $k$-sets \cite{AACS,Dey}. In this special case the exchange of occupied and free places is therefore not new. In general $F(r)$ is larger than the number of these pairs.
 \end{remark}
 
 The proof of Theorem~\ref{list} uses only the order of the slopes. It holds for generalized configurations, where the slopes are replaced by the switches of a simple allowable sequence \cite{GP}. It does not apply to all two-colourings of triples, since the colours need not come from any order of the pairs.
@@ -421,6 +421,7 @@ The mathematics and the text were produced by AI agents run by the authors. The 
 \bibitem{Dey} T.~K.~Dey, \emph{Improved bounds for planar $k$-sets and related problems}, Discrete Comput. Geom. \textbf{19} (1998), 373--382.
 \bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math. \textbf{2} (1935), 463--470.
 \bibitem{FPSS} J.~Fox, J.~Pach, B.~Sudakov and A.~Suk, \emph{Erd\H{o}s--Szekeres-type theorems for monotone paths and convex bodies}, Proc. Lond. Math. Soc. \textbf{105} (2012), 953--982.
+\bibitem{Gansner} E.~R.~Gansner, \emph{Acyclic digraphs, Young tableaux and nilpotent matrices}, SIAM J. Algebraic Discrete Methods \textbf{2} (1981), 429--440.
 \bibitem{GP} J.~E.~Goodman and R.~Pollack, \emph{On the combinatorial classification of nondegenerate configurations in the plane}, J. Combin. Theory Ser. A \textbf{29} (1980), 220--235.
 \bibitem{G} C.~Greene, \emph{Some partitions associated with a partially ordered set}, J. Combin. Theory Ser. A \textbf{20} (1976), 69--79.
 \bibitem{GK} C.~Greene and D.~J.~Kleitman, \emph{The structure of Sperner $k$-families}, J. Combin. Theory Ser. A \textbf{20} (1976), 41--68.
