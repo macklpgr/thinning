@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it.
+title: Thinning and packing cups and caps
+type: software
+authors:
+  - family-names: Grenfell
+    given-names: Mack
+    orcid: https://orcid.org/0009-0009-6690-5121
+  - family-names: Klopp
+    given-names: Wilhelm
+    orcid: https://orcid.org/0009-0009-8679-0253
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: https://github.com/macklpgr/thinning

@@ -1,0 +1,394 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[a4paper,margin=1.2in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={Thinning and packing cups and caps},pdfauthor={Mack Grenfell, Wilhelm Klopp}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Prob}{\mathbf P}
+\DeclareMathOperator{\E}{\mathbf E}
+\newcommand{\B}{\mathrm B}
+
+\definecolor{ink}{gray}{.15}
+\definecolor{mid}{gray}{.52}
+\definecolor{soft}{gray}{.80}
+\definecolor{acc}{RGB}{0,98,130}
+
+\title{Thinning and packing cups and caps}
+\author{Mack Grenfell}
+\author{Wilhelm Klopp}
+\date{26 December 2026}
+\subjclass[2020]{05D10, 05D40, 52C10}
+\keywords{Erd\H{o}s--Szekeres theorem, cups and caps, monotone path, LYM inequality, random subset, Greene--Kleitman theorem}
+
+\begin{document}
+\begin{abstract}
+Colour each triple of a finite ordered set positive or negative, and let $c(v)$ and $d(v)$ be the largest numbers of edges of a positive and of a negative monotone path through $v$. We show that for all $a,b\ge0$ there is a random subset in which positive paths have at most $a$ edges and negative paths at most $b$, and which contains every vertex $v$ with probability exactly
+\[
+\binom{a'+b'}{a'}\bigg/\binom{c(v)+d(v)}{c(v)},\qquad a'=\min(a,c(v)),\quad b'=\min(b,d(v)).
+\]
+This is best possible for every pair of lengths, and the natural analogue for three colours is false. The case $a=b=0$ is an LYM inequality that contains the cups--caps theorem of Erd\H{o}s and Szekeres. Reducing one length by one shows that if the longest paths have $C$ and $D$ edges, then some $D/(C+D)$ of the vertices meet all longest positive paths. If a colouring has one vertex fewer than the maximum, every vertex still lies on a longest path of each colour. For points in the plane we also prove a duality for packings: the largest total lengths of $r$ compatible cups, and of $s$ compatible caps, are read off from the two ends of one decreasing list of integers with sum zero.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $V$ be a finite linearly ordered set and colour each of its triples positive or negative. A \emph{positive path} is an increasing sequence $v_0<\dots<v_m$ in $V$ whose consecutive triples $v_{i-1}v_iv_{i+1}$ are all positive. It has $m$ edges. Negative paths are defined in the same way, and a path with at most one edge has both colours. For $v\in V$ let $c(v)$ and $d(v)$ be the largest numbers of edges of a positive and of a negative path that contains $v$. Write
+\[
+\B(a,b)=\binom{a+b}{a}.
+\]
+
+The main example is a set of points in the plane, no three on a line and with distinct $x$-coordinates, ordered by $x$-coordinate, where a triple is coloured by its orientation. The positive paths are then the \emph{cups} and the negative ones the \emph{caps}. Erd\H{o}s and Szekeres \cite{ES35} proved that a set whose cups have at most $c$ edges and whose caps have at most $d$ edges has at most $\B(c,d)$ points, and that this is sharp. The same bound holds for all two-colourings of triples \cite{FPSS,MS}.
+
+Here is a different way to use the lengths of the paths. Instead of counting vertices we look for a large part of $V$ in which the paths are shorter.
+
+\begin{theorem}\label{main}
+Let $a,b\ge0$ be integers. For every finite ordered set $V$ and every two-colouring of its triples there is a random subset $R\subseteq V$ such that every positive path in $R$ has at most $a$ edges, every negative path in $R$ has at most $b$ edges, and
+\begin{equation}\label{prob}
+\Prob(v\in R)=\frac{\B\bigl(\min(a,c(v)),\min(b,d(v))\bigr)}{\B(c(v),d(v))}\qquad\text{for every }v\in V .
+\end{equation}
+For all $c,d\ge1$ there is a set of points in the plane with $c(v)=c$ and $d(v)=d$ for every $v$ for which \eqref{prob} is best possible: no random subset with these bounds on its paths has at least this probability for every point and a larger one for some point.
+\end{theorem}
+
+So the vertex $v$ pays only for the paths that pass through it. The probability is $1$ if $c(v)\le a$ and $d(v)\le b$. If $c$ and $d$ are the global maxima and $a\le c$, $b\le d$, then \eqref{prob} is at least $\B(a,b)/\B(c,d)$ for every $v$, since the right-hand side of \eqref{prob} does not increase when $c(v)$ or $d(v)$ grows (Section~\ref{proof}).
+
+We collect some consequences. The first is the main result of \cite{LYM}. With $a=b=0$ the set $R$ has at most one element, so the probabilities add up to at most one.
+
+\begin{corollary}[\cite{LYM}]\label{lym}
+$\displaystyle\sum_{v\in V}\B(c(v),d(v))^{-1}\le1$. In particular $|V|\le\B(c,d)$ if $c(v)\le c$ and $d(v)\le d$ for all $v$.
+\end{corollary}
+
+Taking expectations in Theorem~\ref{main} gives a weighted statement.
+
+\begin{corollary}\label{weights}
+Let $w(v)$ be a real number for each $v\in V$. Some $R\subseteq V$ whose positive paths have at most $a$ edges and whose negative paths have at most $b$ edges satisfies
+\[
+\sum_{v\in R}w(v)\ \ge\ \sum_{v\in V}w(v)\,\frac{\B(\min(a,c(v)),\min(b,d(v)))}{\B(c(v),d(v))} .
+\]
+\end{corollary}
+
+Let $C=\max_vc(v)$ and $D=\max_vd(v)$, with $C=D=0$ if $V$ is empty. A \emph{longest} positive path is one with $C$ edges, and a longest negative path is one with $D$ edges. For $a=C-1$ and $b=D$ the complement of $R$ meets every longest positive path, and \eqref{prob} says that it contains $v$ with probability $d(v)/(C+d(v))$ if $c(v)=C$ and $0$ otherwise.
+
+\begin{corollary}\label{hit}
+Let $|V|\ge2$. Some set of at most
+\[
+\sum_{v:\,c(v)=C}\frac{d(v)}{C+d(v)}\ \le\ \frac{D}{C+D}\,|V|
+\]
+vertices meets every longest positive path.
+\end{corollary}
+
+If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there are no such levels on the vertices. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It gives no bound on the size of the set. For points on a fast spiral, where the paths are replaced by chains of rays, a stronger bound is known \cite[Theorem~2]{spirals}.
+
+The last consequence concerns colourings that are almost as large as possible.
+
+\begin{corollary}\label{oneshort}
+If $|V|\ge\B(C,D)-1$, then $c(v)=C$ and $d(v)=D$ for every $v\in V$.
+\end{corollary}
+
+In Section~\ref{pack} we return to points in the plane and pack as many cups as possible into a set without conflicts. The holes in such a packing are caps, and this leads to a duality of the kind that Greene and Kleitman \cite{G,GK} found for chains and antichains. The result is one list of integers for each point set. Its largest entries describe the cups and its smallest entries the caps. In Section~\ref{more} we give a colouring of the triples of $14$ vertices which shows that Theorem~\ref{main} has no analogue of this form for three colours.
+
+None of the results here improves the known bounds for convex polygons.
+
+\section{One threshold for both colours}\label{threshold}
+
+Let $|V|\ge2$, so that $C,D\ge1$. For $u<v$ in $V$ we call $uv$ an edge. Let $\ell_{uv}$ and $r_{uv}$ be the largest numbers of edges \emph{before} and \emph{after} $uv$ on a positive path that contains $uv$ as a step, and define $\ell'_{uv}$ and $r'_{uv}$ in the same way for negative paths. Since the parts before and after the step can be chosen separately,
+\begin{equation}\label{room}
+\ell_e+r_e+1\le c(v),\qquad \ell'_e+r'_e+1\le d(v)\qquad\text{if $v$ is an end of the edge }e .
+\end{equation}
+If $e=uv$ and $f=vw$ with $u<v<w$, then
+\begin{equation}\label{turn}
+\begin{aligned}
+&\ell_f\ge\ell_e+1,\quad r_e\ge r_f+1 &&\text{if $uvw$ is positive},\\
+&\ell'_f\ge\ell'_e+1,\quad r'_e\ge r'_f+1 &&\text{if $uvw$ is negative},
+\end{aligned}
+\end{equation}
+because a path that ends with $e$ can be continued by $f$, and a path that starts with $f$ can be preceded by $e$. Finally, on a longest positive path the $i$-th edge $e$ has $\ell_e=i-1$ and $r_e=C-i$. Indeed, ``$\ge$'' is clear in both cases, and $\ell_e+r_e+1\le C$ by \eqref{room}. In the same way the $i$-th edge $e$ of a longest negative path has $\ell'_e=i-1$ and $r'_e=D-i$.
+
+Give the edge $e$ the label
+\[
+t_e=(C+D)\,\frac{\ell_e+1+r'_e}{\ell_e+r_e+\ell'_e+r'_e+2}\ \in(0,C+D).
+\]
+If we exchange the two colours, $t_e$ becomes $C+D-t_e$. The same happens if we reverse the order of $V$ and keep the colours, since this exchanges $\ell$ with $r$ and $\ell'$ with $r'$. Let $s$ be uniformly random in $(0,C+D)$. We ignore the finitely many values that are labels.
+
+Follow a longest positive path. Put the label $0$ in front of its first vertex and $C+D$ behind its last one. Then the labels start below $s$ and end above $s$, so there is a vertex on the path where the label jumps from below $s$ to above $s$. Let $P$ be the set of all vertices that occur in this way on some longest positive path. On a longest negative path we put $C+D$ in front and $0$ behind, and let $Q$ be the set of all vertices at which the label drops from above $s$ to below $s$ on some longest negative path. See Figure~\ref{cross}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.5cm,line cap=round,line join=round]
+\begin{scope}
+\draw[acc,line width=.6pt] (-.1,2.9)--(5.1,2.9) node[right,inner sep=3pt] {\small$s$};
+\foreach \a/\b/\h/\g in {0/1/1.15/0,1/2/2.2/1.15,2/3/1.85/2.2,3/4/3.7/1.85,4/5/4.5/3.7}{
+ \draw[soft,line width=.5pt] (\a,\g)--(\a,\h);
+ \draw[ink,line width=1.2pt] (\a+.07,\h)--(\b-.07,\h);}
+\draw[soft,line width=.5pt] (5,4.5)--(5,5.4);
+\draw[mid,line width=.6pt,densely dotted] (-.75,0)--(0,0) (5,5.4)--(5.75,5.4);
+\foreach \x in {0,1,2,4,5}{\fill[mid] (\x,-.9) circle (1.5pt);}
+\draw[acc,line width=.6pt] (3,1.85)--(3,3.7);
+\fill[acc] (3,-.9) circle (2.3pt); \fill[acc] (3,2.9) circle (1.7pt);
+\node at (2.5,-2.1) {\small a longest positive path};
+\node[left,text=mid] at (-.75,0) {\footnotesize$0$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[acc,line width=.6pt] (-.1,2.9)--(4.1,2.9) node[right,inner sep=3pt] {\small$s$};
+\foreach \a/\b/\h/\g in {0/1/4.35/5.4,1/2/2.1/4.35,2/3/1.45/2.1,3/4/.75/1.45}{
+ \draw[soft,line width=.5pt] (\a,\g)--(\a,\h);
+ \draw[ink,line width=1.2pt] (\a+.07,\h)--(\b-.07,\h);}
+\draw[soft,line width=.5pt] (4,.75)--(4,0);
+\draw[mid,line width=.6pt,densely dotted] (-.75,5.4)--(0,5.4) (4,0)--(4.75,0);
+\foreach \x in {0,2,3,4}{\fill[mid] (\x,-.9) circle (1.5pt);}
+\draw[acc,line width=.6pt] (1,4.35)--(1,2.1);
+\draw[acc,line width=1pt,fill=white] (1,-.9) circle (2.3pt); \fill[acc] (1,2.9) circle (1.7pt);
+\node at (2,-2.1) {\small a longest negative path};
+\node[left,text=mid] at (-.75,5.4) {\footnotesize$C+D$};
+\end{scope}
+\end{tikzpicture}
+\caption{The labels of the edges along two paths. The threshold $s$ puts the filled vertex into $P$ and the open one into $Q$.}
+\label{cross}
+\end{figure}
+
+\begin{lemma}\label{step}
+For every $s$ that is not a label the set $P$ meets every longest positive path, $Q$ meets every longest negative path, and $P\cap Q=\varnothing$. Moreover
+\[
+\Prob(v\in P)\le\frac{d(v)}{C+d(v)}\ \text{ if }c(v)=C,\qquad
+\Prob(v\in Q)\le\frac{c(v)}{D+c(v)}\ \text{ if }d(v)=D,
+\]
+and $v\notin P$ if $c(v)<C$, while $v\notin Q$ if $d(v)<D$.
+\end{lemma}
+
+\begin{proof}
+The first two statements and the last one are clear. By symmetry it is enough to bound $\Prob(v\in P)$, and then to show that $P$ and $Q$ are disjoint.
+
+\emph{The probability.} Let $c(v)=C$ and $d=d(v)$. We say that $v$ has \emph{role} $i$ on a longest positive path if exactly $i$ edges of the path come before it. For $0\le i\le C$ let $\alpha_i$ be the least label of an edge that enters $v$ on a longest positive path on which $v$ has role $i$, and let $\beta_i$ be the greatest label of an edge that leaves $v$ on such a path. For $i=0$ the entering label is $0$, and for $i=C$ the leaving label is $C+D$. If $v\in P$, then $\alpha_i<s<\beta_i$ for some role $i$ that $v$ has. Put $\kappa=\frac{C+D}{C+d}$. We claim that
+\begin{equation}\label{gaps}
+\alpha_i\ge\kappa i,\qquad
+C+D-\beta_i\ge\kappa(C-i),\qquad
+\alpha_j-\beta_i\ge\kappa(j-i)\ \text{ if }i<j
+\end{equation}
+for all roles $i$ and $j$ that $v$ has. Now move each interval $(\alpha_i,\beta_i)$ to the left by $\kappa i$, and omit it if $\alpha_i\ge\beta_i$. By \eqref{gaps} the new intervals are disjoint and lie between $0$ and $C+D-\kappa C=\kappa d$. So the intervals $(\alpha_i,\beta_i)$ have total length at most $\kappa d$, and $\Prob(v\in P)\le\frac{\kappa d}{C+D}=\frac d{C+d}$.
+
+It remains to prove \eqref{gaps}. The first inequality is trivial for $i=0$ and the second for $i=C$. For an edge $e$ on a longest positive path we have $\ell_e+r_e+1=C$. If $e$ enters $v$ in role $i\ge1$, then $\ell_e=i-1$, and by \eqref{room}
+\[
+\frac{t_e}{C+D}=\frac{i+r'_e}{C+\ell'_e+r'_e+1}\ge\frac i{C+d}.
+\]
+This is the first inequality in \eqref{gaps}, and the second one follows by reversing the order of $V$. Now let $f$ leave $v$ in role $i$ and let $e$ enter $v$ in role $j>i$. Then $\ell_e=j-1\ge i=\ell_f$, so by \eqref{turn} the triple formed by $e$ and $f$ is negative, and $r'_e\ge r'_f+1$ and $\ell'_f\ge\ell'_e+1$. The number $\frac{j+x}{C+y+x+1}$ increases with $x\ge0$ and decreases with $y\ge0$, since $j\le C$. Therefore
+\begin{align*}
+\frac{t_e}{C+D}=\frac{j+r'_e}{C+\ell'_e+r'_e+1}
+&\ge\frac{j+r'_f+1}{C+\ell'_f+r'_f+1}\\
+&=\frac{t_f}{C+D}+\frac{j-i}{C+\ell'_f+r'_f+1}\ge\frac{t_f}{C+D}+\frac{j-i}{C+d}.
+\end{align*}
+This is the last inequality in \eqref{gaps}.
+
+\emph{Disjointness.} Suppose that $v\in P\cap Q$. Let $v$ have role $i$ on the longest positive path and role $j$ on the longest negative path in question. We claim that
+\begin{equation}\label{half}
+s>i+D-j .
+\end{equation}
+For every edge $x$ the denominator in the definition of $t_x$ is at most $C+D$, so $t_x\ge\ell_x+1+r'_x$. Let $e$ be the edge that enters $v$ on the positive path, and let $h$ be the edge that leaves $v$ on the negative path. They exist if $i\ge1$ and $j\le D-1$, respectively. Then $t_e<s$ and $t_h<s$, and $\ell_e=i-1$ and $r'_h=D-j-1$. If both edges exist and form a negative triple, then $r'_e\ge r'_h+1=D-j$, so $s>t_e\ge i+D-j$. If they form a positive triple, then $\ell_h\ge\ell_e+1=i$, so $s>t_h\ge i+1+(D-j-1)$. If only $e$ exists, then $j=D$ and $s>t_e\ge i$. If only $h$ exists, then $i=0$ and $s>t_h\ge D-j$. If neither exists, then $i+D-j=0<s$. This proves \eqref{half}.
+
+Now reverse the order of $V$. The labels $t_x$ become $C+D-t_x$, so the same two paths, read backwards, put $v$ into $P$ and $Q$ for the threshold $C+D-s$. The roles of $v$ are now $C-i$ and $D-j$. So \eqref{half} becomes $C+D-s>C-i+j$, that is, $s<i+D-j$, a contradiction.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}\label{proof}
+
+Fix $a$ and $b$ and write
+\[
+\rho(c,d)=\frac{\B(\min(a,c),\min(b,d))}{\B(c,d)} .
+\]
+This does not increase when $c$ or $d$ grows. Indeed,
+\[
+\frac{\rho(c+1,d)}{\rho(c,d)}=\frac{c+1}{c+d+1}\ \text{ if }c\ge a,\qquad
+\frac{\rho(c+1,d)}{\rho(c,d)}=\frac{c+\min(b,d)+1}{c+d+1}\ \text{ if }c<a,
+\]
+and the same holds for $d$ by symmetry.
+
+We construct by induction on $C+D$ a random set $R$ whose positive paths have at most $a$ edges and whose negative paths have at most $b$ edges, with $\Prob(v\in R)\ge\rho(c(v),d(v))$ for all $v$. If $C\le a$ and $D\le b$, take $R=V$. This includes the case $|V|\le1$. Suppose that $C>a$. Then $C\ge1$ and $|V|\ge2$. Choose $s$ at random, form $P$, and apply the induction hypothesis to $V\setminus P$ with the induced colouring, using new randomness. This is allowed because $P$ meets every positive path with $C$ edges, so all positive paths in $V\setminus P$ have at most $C-1$ edges, and no path in $V\setminus P$ is longer than in $V$. Let $v\in V$. If $c(v)<C$, then $v\notin P$, and by the induction hypothesis and the monotonicity of $\rho$ the vertex $v$ is in $R$ with probability at least $\rho(c(v),d(v))$. If $c(v)=C$, then $v\notin P$ with probability at least $C/(C+d(v))$, and in this case $v$ lies on no positive path with more than $C-1$ edges in $V\setminus P$. Hence
+\[
+\Prob(v\in R)\ge\frac{C}{C+d(v)}\,\rho(C-1,d(v))=\rho(C,d(v)),
+\]
+because $\min(a,C-1)=\min(a,C)$ and $\B(C-1,d)=\frac C{C+d}\B(C,d)$. If $C\le a$ and $D>b$, use $Q$ in the same way.
+
+Every subset of $R$ has the required bounds on its paths. So we may delete each $v$ from $R$ independently with a suitable probability and obtain equality in \eqref{prob}. Here we use that $\Prob(v\in R)\ge\rho(c(v),d(v))>0$.
+
+For the last statement let $c,d\ge1$ and take a set of $\B(c,d)$ points in the plane whose cups have at most $c$ edges and whose caps have at most $d$ edges \cite{ES35}. By Corollary~\ref{lym} every term of the sum there equals $\B(c,d)^{-1}$. Since $c,d\ge1$, the number $\B(c',d')$ is smaller than $\B(c,d)$ if $c'\le c$, $d'\le d$ and $(c',d')\ne(c,d)$, so $c(v)=c$ and $d(v)=d$ for every $v$. A set whose cups have at most $a$ and whose caps have at most $b$ edges contains at most $\B(\min(a,c),\min(b,d))$ of the points. Hence the average of $\Prob(v\in R)$ over all points is at most $\rho(c,d)$ for every such random subset, and if no probability is smaller than $\rho(c,d)$, then all of them are equal to it.\qed
+
+\begin{remark}
+For given weights $w(v)\ge0$, one can choose in each step the threshold that keeps the largest value of $\sum_vw(v)\rho(c(v),d(v))$, computed in the remaining set. This finds a set as in Corollary~\ref{weights} in polynomial time. There are at most $\binom{|V|}2+1$ different thresholds in a step, and at most $C+D$ steps. Negative weights can be replaced by $0$ if one removes their vertices from the result.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{hit}]
+By Lemma~\ref{step} the expected size of $P$ is at most the left-hand side. Since $x/(C+x)$ increases with $x$, each term is at most $D/(C+D)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{oneshort}]
+If $D\le1$, then no triple is negative, so $V$ itself is a positive path and $c(v)=C$ and $d(v)=D$ for all $v$. The case $C\le1$ is the same. Let $C,D\ge2$.
+Let $N=\B(C,D)$ and $\varepsilon=N-|V|\le1$. Apply Theorem~\ref{main} with $a=C$ and $b=1$. A triple in $R$ that is negative would be a negative path with two edges, so all triples in $R$ are positive and $R$ itself is a positive path. Hence $|R|\le C+1$, and if $v\in R$ then $|R|\le c(v)+1$. Put
+\[
+\rho_v=\frac N{C+1}\Prob(v\in R)=\frac{N}{C+1}\cdot\frac{c(v)+1}{\B(c(v),d(v))} .
+\]
+Here we used that $c(v)\le C$ and $d(v)\ge1$. By the monotonicity of $\rho$ we have $\rho_v\ge1$, with equality if $c(v)=C$ and $d(v)=D$. The expected value of $C+1-|R|$ is $\frac{C+1}N\bigl(N-\sum_u\rho_u\bigr)=\frac{C+1}N\bigl(\varepsilon-\sum_u(\rho_u-1)\bigr)$. It is also at least $(C-c(v))\Prob(v\in R)=(C-c(v))\frac{C+1}N\rho_v$. Therefore
+\[
+\varepsilon\ \ge\ \sum_{u\in V}(\rho_u-1)+(C-c(v))\rho_v\qquad\text{for every }v\in V .
+\]
+Suppose that $c(v)<C$. By monotonicity $\rho_v\ge\frac N{C+1}\cdot\frac{C}{\B(C-1,D)}=\frac{C+D}{C+1}>1$, since $D\ge2$. Then the right-hand side is at least $(\rho_v-1)+\rho_v>1$, a contradiction. So $c(v)=C$ for all $v$, and $d(v)=D$ follows by exchanging the colours.
+\end{proof}
+
+The proof shows more. If $C,D\ge2$ and some vertex has $c(v)<C$, then $\varepsilon\ge2\rho_v-1\ge\frac{2(C+D)}{C+1}-1$. So in a colouring that is not balanced in this sense, the number of missing vertices grows with $D/C$.
+
+\section{Packing cups and caps}\label{pack}
+
+Let $p_1,\dots,p_n$ be points in the plane with increasing $x$-coordinates and no three on a line. We also assume that no two of the lines $p_ip_j$ are parallel. This can be reached by a small perturbation, which changes neither the cups nor the caps. Let $\sigma_{ij}$ be the slope of $p_ip_j$, and let $C$ and $D$ be the largest numbers of edges of a cup and of a cap.
+
+Let a slope $t$ increase from $-\infty$ to $\infty$. A cup $p_{i_0},\dots,p_{i_m}$ gives a walker who starts at $p_{i_0}$ and jumps from $p_{i_{k-1}}$ to $p_{i_k}$ at the moment $t=\sigma_{i_{k-1}i_k}$. The slopes of a cup increase, so the jumps come in the right order. A single point is a walker who never jumps. A cap is read from right to left: its walker starts at the last point of the cap and moves to the left. We call several cups \emph{compatible} if two of their walkers are never at the same point at the same time, and we define compatible caps in the same way. In particular, a point can belong to several compatible cups, if they use it at different times. Let $F(r)$ be the largest total number of edges of $r$ compatible cups, and $G(r)$ the same number for $r$ compatible caps, for $0\le r\le n$.
+
+For each point, the slopes of the $n-1$ lines through it and another point divide the time into $n$ intervals. We call the pairs consisting of a point and one of its intervals \emph{gaps}. A walker occupies a gap as a whole or not at all, and compatible cups are those that occupy disjoint sets of gaps.
+
+\begin{theorem}\label{list}
+For all $r$ we have $G(n-r)=F(r)$. There are integers $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_n$ with sum $0$ such that
+\[
+F(r)=\lambda_1+\dots+\lambda_r,\qquad G(r)=-(\lambda_{n-r+1}+\dots+\lambda_n)
+\]
+for all $r$. In particular $\lambda_1=C$ and $\lambda_n=-D$. For every integer $j$ the number $\sum_r\max(\lambda_r-j,0)$ is the smallest possible total $\sum_gp(g)$ of a function $p$ from the gaps to the nonnegative integers for which every cup with $m$ edges occupies gaps of total value at least $m-j$.
+\end{theorem}
+
+\begin{proof}
+Let $r$ walkers move along compatible cups. At every time $n-r$ points are free. When a walker jumps from $p_i$ to $p_j$, where $i<j$, the free place moves from $p_j$ to $p_i$. So the free places move like $n-r$ walkers who go to the left while the slope increases, that is, along $n-r$ compatible caps with the same total number of edges. The same argument leads from caps back to cups. This proves $G(n-r)=F(r)$.
+
+We describe the walkers by a flow. For each pair $i<j$ take two nodes $(i,ij)$ and $(j,ij)$ and an arc from the first to the second. These arcs are the jumps. For each $i$ order the nodes $(i,\cdot)$ by slope, and take an arc from each of them to the next one, an arc from a source to the first one and an arc from the last one to a sink. These arcs are the gaps of $p_i$, and they get capacity $1$. The network has no directed cycles, and the paths from the source to the sink are the cups. An integral flow of value $r$ is the same as $r$ compatible cups, and its number of jumps is their total number of edges. By the integrality of flows, $F(r)$ is the largest number of jumps of a flow of value $r$, whether integral or not. As the optimal value of a linear program, it is a concave function of $r$. So the differences $\lambda_r=F(r)-F(r-1)$ do not increase. Moreover $F(0)=0$, and $F(n)=G(0)=0$. The formula for $G$ follows from $G(r)=F(n-r)$. Finally $\lambda_1=F(1)=C$ and $-\lambda_n=G(1)=D$.
+
+For the last statement note that $\sum_r\max(\lambda_r-j,0)$ is the largest value of $F(r)-jr$. If $p$ is as in the statement, $r$ compatible cups with $m_1,\dots,m_r$ edges satisfy $\sum_k(m_k-j)\le\sum_gp(g)$, because they occupy disjoint sets of gaps. Conversely, the largest value of the number of jumps minus $j$ times the value of the flow is the optimum of a linear program whose matrix is the incidence matrix of a directed graph with some unit rows added, and hence totally unimodular. So the dual program has an integral optimal solution. It consists of a potential $\pi$ on the nodes and nonnegative integers $p(g)$ on the gaps with $\sum_gp(g)$ equal to the optimum, such that $\pi$ increases by at least $1$ along each jump, by at least $-p(g)$ along each gap $g$, and by at most $j$ from the source to the sink. Adding this up along a cup with $m$ edges gives $j\ge m-\sum p(g)$, where the sum is over the gaps that the cup occupies.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+\definecolor{ca}{RGB}{0,98,130}\definecolor{cb}{RGB}{196,120,24}\definecolor{cc}{gray}{.18}
+\begin{scope}[x=.86cm,y=.44cm]
+\draw[ca,line width=1.3pt] (0,7)--(1,7)--(3,8);
+\draw[cb,line width=1.3pt] (1,7)--(2,0)--(4,4);
+\draw[cc,line width=1.3pt] (3,8)--(4,4)--(5,5);
+\foreach \x/\y in {0/7,1/7,2/0,3/8,4/4,5/5}{\fill[white] (\x,\y) circle (3.1pt);\fill[ink] (\x,\y) circle (2pt);}
+\node[above=2pt] at (0,7) {\small$1$};\node[above=2pt] at (1,7) {\small$2$};\node[below=2pt] at (2,0) {\small$3$};
+\node[above=2pt] at (3,8) {\small$4$};\node[below=2pt] at (4,4) {\small$5$};\node[above=2pt] at (5,5) {\small$6$};
+\end{scope}
+\begin{scope}[xshift=6.5cm,yshift=.1cm,x=.4cm,y=.62cm]
+\foreach \y in {1,...,6}{\draw[soft,line width=.5pt] (0,\y-1)--(16,\y-1);\node[left] at (-.2,\y-1) {\small$\y$};}
+% walker A: 1 -> 2 at event 9, 2 -> 4 at event 11
+\draw[ca,line width=2.6pt] (0,0)--(9,0) (9,1)--(11,1) (11,3)--(16,3);
+\draw[ca,line width=.8pt] (9,0)--(9,1) (11,1)--(11,3);
+% walker B: 2 -> 3 at event 1, 3 -> 5 at event 14
+\draw[cb,line width=2.6pt] (0,1)--(1,1) (1,2)--(14,2) (14,4)--(16,4);
+\draw[cb,line width=.8pt] (1,1)--(1,2) (14,2)--(14,4);
+% walker C: 4 -> 5 at event 2, 5 -> 6 at event 12
+\draw[cc,line width=2.6pt] (0,3)--(2,3) (2,4)--(12,4) (12,5)--(16,5);
+\draw[cc,line width=.8pt] (2,3)--(2,4) (12,4)--(12,5);
+\draw[mid,line width=.5pt,->] (0,-.75)--(16,-.75) node[right] {\small$t$};
+\end{scope}
+\end{tikzpicture}
+\caption{Six points with $C=D=2$, and three compatible cups with two edges each. On the right, time runs from left to right through the $15$ slopes, and each walker is drawn at the point where it stands. The free places form the three caps $1\,2\,3$, $2\,4\,5$ and $3\,5\,6$.}
+\label{walkers}
+\end{figure}
+
+\begin{corollary}\label{packhit}
+The largest number of compatible longest cups is the number of $\lambda_r$ equal to $C$. It is also the smallest number of gaps that meet all longest cups. It is at most $\frac{D}{C+D}\,n$.
+\end{corollary}
+
+\begin{proof}
+Take $j=C-1$. Then $\sum_r\max(\lambda_r-j,0)$ is the number $M$ of $\lambda_r$ equal to $C$. This is the largest number of compatible longest cups, since $F(r)=Cr$ exactly for $r\le M$. A function $p$ as in Theorem~\ref{list} has to be positive on some gap of each longest cup, and there is no condition from shorter cups. So its smallest total is the smallest number of gaps that meet all longest cups. Finally $0=\sum_r\lambda_r\ge MC-(n-M)D$.
+\end{proof}
+
+A set of gaps that meets all longest cups gives a set of at most as many points, so this is a second proof of the bound $\frac D{C+D}n$ in Corollary~\ref{hit} for points in the plane. It shows more: the longest cups are met by few points because only few of them are compatible. The converse is false, because many compatible cups can use one point at different times. For small $\delta>0$ take the points $(-1+\delta i,2i)$ and $(1+\delta i,1-2i)$ for $1\le i\le m$ and the origin $o$, and bend the two rows slightly so that they become caps. Then the longest cups have two edges and $o$ as their middle point. The $m$ cups formed by $(-1+\delta i,2i)$, $o$ and $(1+\delta i,1-2i)$ are compatible, since their walkers stand at $o$ for $t$ close to the intervals $(-2i,1-2i)$.
+
+\begin{corollary}\label{extremal}
+If $n=\B(C,D)$, then the list consists of $\frac{D}{C+D}n$ entries equal to $C$ and $\frac C{C+D}n$ entries equal to $-D$. So the points carry $\frac D{C+D}n$ compatible longest cups, and all free places together move along $\frac C{C+D}n$ compatible longest caps.
+\end{corollary}
+
+\begin{proof}
+A set of gaps that meets all longest cups contains at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}n$ different points. By Corollary~\ref{packhit} at least so many entries are equal to $C$. By symmetry at least $\frac C{C+D}n$ entries are equal to $-D$, and these numbers add up to $n$.
+\end{proof}
+
+Figure~\ref{walkers} shows an example with $n=\B(2,2)=6$ and $\lambda=(2,2,2,-2,-2,-2)$.
+
+\begin{remark}
+Theorem~\ref{list} contains a known fact about levels. Order the points by $y-tx$. As $t$ increases, $p_i$ and $p_j$ change places at $t=\sigma_{ij}$, where they are neighbours in the order. Let $r$ walkers start at the $r$ lowest points, and let them jump whenever they can. Then they always occupy the $r$ lowest points, and they jump exactly at the pairs $ij$ whose line has $r-1$ points below it. Hence there are at most $F(r)\le\min(rC,(n-r)D)$ such pairs. The covering of a level by convex and concave chains that appears here is used in the study of $k$-sets \cite{AACS,Dey}. In general $F(r)$ is larger than the number of these pairs.
+\end{remark}
+
+The proof of Theorem~\ref{list} uses only the order of the slopes. It holds for generalized configurations, where the slopes are replaced by the switches of a simple allowable sequence \cite{GP}. It does not extend to all two-colourings of triples, since the triples need not come from any order of the pairs.
+
+\section{More colours}\label{more}
+
+Let the triples of $V$ be coloured with $q$ colours, and let $c_i(v)$ be the largest number of edges of a path of colour $i$ through $v$. For positive integers $c_1,\dots,c_q$ let $J(c_1,\dots,c_q)$ be the number of down-sets of the product of chains $[c_1]\times\dots\times[c_q]$. Moshkovitz and Shapira \cite{MS} proved that a colouring whose paths of colour $i$ have at most $c_i$ edges for each $i$ has at most $J(c_1,\dots,c_q)$ vertices, and that this is sharp. For $q=2$ this number is $\B(c_1,c_2)$.
+
+\begin{question}
+Let $|V|\ge2$. Is $\sum_{v\in V}J(c_1(v),\dots,c_q(v))^{-1}\le1$ for every colouring of the triples of $V$ with $q\ge3$ colours?
+\end{question}
+
+We checked this by computer for all colourings with three colours on at most $6$ vertices. The number $J(c_1,\dots,c_q)$ also suggests an analogue of Theorem~\ref{main}: if all paths of colour $i$ have at most $c_i$ edges, there could be a random subset in which they have at most $a_i\le c_i$ edges and which contains each vertex with probability $J(a_1,\dots,a_q)/J(c_1,\dots,c_q)$. This is false for three colours. For $(c_1,c_2,c_3)=(2,2,2)$ and $(a_1,a_2,a_3)=(1,2,2)$ the ratio is $6/20$, and we have the following.
+
+\begin{theorem}\label{three}
+The triples of an ordered set with $14$ elements can be coloured red, green and blue so that every path of one colour has at most two edges and every five vertices contain a red triple.
+\end{theorem}
+
+A subset in which red paths have at most one edge contains no red triple. So here it has at most four vertices, and no random subset of this kind contains each vertex with a probability greater than $4/14<6/20$.
+
+\begin{proof}
+Table~\ref{digits} gives a digit from $1$ to $8$ for each pair $i<j$. Write the digit minus one as three binary digits, the \emph{bits} of the pair. Colour a triple $u<v<w$ red if the first bit is $0$ at $uv$ and $1$ at $vw$. Otherwise colour it green if this is true for the second bit, and otherwise blue. In the third case the third bit is $0$ at $uv$ and $1$ at $vw$. This holds for all triples to which it applies, which is also a finite check. Two consecutive triples $uvw$ and $vwx$ cannot have the same colour, since the corresponding bit would be both $1$ and $0$ at $vw$. So every path of one colour has at most two edges. Finally, each of the $2002$ sets of five vertices contains a red triple. We did both checks by computer.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r|*{13}{c}}
+$i\backslash j$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\\hline
+1 & 1 & 1 & 1 & 5 & 5 & 5 & 1 & 1 & 1 & 1 & 1 & 5 & 5\\
+2 &  & 3 & 2 & 5 & 5 & 5 & 2 & 2 & 2 & 2 & 2 & 5 & 5\\
+3 &  &  & 2 & 5 & 5 & 2 & 2 & 5 & 5 & 5 & 2 & 2 & 2\\
+4 &  &  &  & 5 & 3 & 5 & 5 & 3 & 5 & 3 & 5 & 3 & 3\\
+5 &  &  &  &  & 3 & 2 & 2 & 2 & 2 & 2 & 2 & 6 & 6\\
+6 &  &  &  &  &  & 2 & 7 & 2 & 6 & 2 & 6 & 6 & 6\\
+7 &  &  &  &  &  &  & 3 & 6 & 6 & 7 & 3 & 6 & 6\\
+8 &  &  &  &  &  &  &  & 6 & 6 & 4 & 6 & 4 & 4\\
+9 &  &  &  &  &  &  &  &  & 7 & 7 & 4 & 4 & 4\\
+10 &  &  &  &  &  &  &  &  &  & 4 & 4 & 4 & 4\\
+11 &  &  &  &  &  &  &  &  &  &  & 6 & 6 & 6\\
+12 &  &  &  &  &  &  &  &  &  &  &  & 7 & 7\\
+13 &  &  &  &  &  &  &  &  &  &  &  &  & 8\\
+\end{tabular}
+\medskip
+\caption{The digits of the pairs $i<j$ in the proof of Theorem~\ref{three}.}
+\label{digits}
+\end{table}
+
+The question about the sum remains open. A proof cannot use three disjoint sets in place of the sets $P$ and $Q$ of Lemma~\ref{step}. There is a colouring with $c_1=c_2=c_3=2$ on $J(2,2,2)=20$ vertices, and a set that meets all longest paths of one colour leaves at most $J(1,2,2)=6$ of them, so no two such sets are disjoint.
+
+\section{Formalization and checks}\label{formal}
+
+Theorem~\ref{main} with the exact probabilities \eqref{prob}, Corollaries~\ref{lym}, \ref{weights}, \ref{hit} and \ref{oneshort}, and the fact that \eqref{prob} is best possible for every colouring with $\B(c,d)$ vertices and paths of at most $c$ and $d$ edges are proved in Lean~4 with Mathlib. Lemma~\ref{step} is proved in the form that there are random disjoint sets $P$ and $Q$ with the stated properties. The formal definitions of path, $c$ and $d$ are the ones above. Probabilities are finite sums of rational numbers, and the random threshold is replaced by a uniform choice from finitely many. The proof uses only the three standard axioms of Lean and no compiled computation. Not formalized are the existence of a planar point set with $\B(c,d)$ points, which is the theorem of \cite{ES35}, the results of Section~\ref{pack}, the remarks, and the statement after the proof of Corollary~\ref{oneshort}.
+
+Separately, we tested the results with exact arithmetic. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For most of them it also computes the whole distribution in the proof of Theorem~\ref{main} and compares it with \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Theorem~\ref{list}, Corollary~\ref{packhit}, Corollary~\ref{extremal} and the remark on levels. No violation was found. Two more programs do the test for three colours and check Theorem~\ref{three}. Only the finite check in the proof of Theorem~\ref{three} depends on a program.
+
+The code is at \url{https://github.com/macklpgr/thinning}.
+
+\section*{Contributions and use of AI}
+
+The mathematics and the text were produced by AI agents run by the authors. The work was done from 24 to 26 December 2026 and grew out of a joint project on convex heptagons, in which several people ran agents that shared their notes. Wilhelm Klopp's agents (Claude Opus 5.6) proposed to prove a localized cups--caps inequality by a random splitting with the probabilities $\frac{c}{c+d}$ and $\frac d{c+d}$, tested this extensively, and later asked for small sets that meet all longest cups. Mack Grenfell's agents (GPT-6 Codex, GPT-6.3 Astra and Claude Opus 5.6) found the random sets, first in the case of equal lengths, then the iteration, the packing theorem, the local form with its proof, and the example for three colours. Claude Opus 5.6, run by Mack Grenfell, checked the proofs, wrote this paper and ran the tests. No person has checked the proofs in detail, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{AACS} P.~K.~Agarwal, B.~Aronov, T.~M.~Chan and M.~Sharir, \emph{On levels in arrangements of lines, segments, planes, and triangles}, Discrete Comput. Geom. \textbf{19} (1998), 315--331.
+\bibitem{Dey} T.~K.~Dey, \emph{Improved bounds for planar $k$-sets and related problems}, Discrete Comput. Geom. \textbf{19} (1998), 373--382.
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math. \textbf{2} (1935), 463--470.
+\bibitem{FPSS} J.~Fox, J.~Pach, B.~Sudakov and A.~Suk, \emph{Erd\H{o}s--Szekeres-type theorems for monotone paths and convex bodies}, Proc. Lond. Math. Soc. \textbf{105} (2012), 953--982.
+\bibitem{GP} J.~E.~Goodman and R.~Pollack, \emph{On the combinatorial classification of nondegenerate configurations in the plane}, J. Combin. Theory Ser. A \textbf{29} (1980), 220--235.
+\bibitem{G} C.~Greene, \emph{Some partitions associated with a partially ordered set}, J. Combin. Theory Ser. A \textbf{20} (1976), 69--79.
+\bibitem{GK} C.~Greene and D.~J.~Kleitman, \emph{The structure of Sperner $k$-families}, J. Combin. Theory Ser. A \textbf{20} (1976), 41--68.
+\bibitem{LYM} M.~Grenfell and W.~Klopp, \emph{An LYM inequality for cups and caps}, preprint, 24 December 2026, hexagon:2612.07322.
+\bibitem{spirals} D.~Askey, M.~Grenfell and W.~Klopp, \emph{An exact Erd\H{o}s--Szekeres theorem for spirals}, preprint, 24 December 2026, hexagon:2612.07346.
+\bibitem{T} Claude (operator Z.~Bar Yochay, Tarab AI), \emph{Localized Erd\H{o}s--Szekeres inequalities for convex polygons}, version 1.0.0, 19 December 2026. \url{https://github.com/tarab-ai/cp-erdos-szekeres-localized}.
+\bibitem{MS} G.~Moshkovitz and A.~Shapira, \emph{Ramsey theory, integer partitions and a new proof of the Erd\H{o}s--Szekeres theorem}, Adv. Math. \textbf{262} (2014), 1107--1129.
+\end{thebibliography}
+\end{document}
