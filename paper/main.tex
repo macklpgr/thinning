@@ -310,14 +310,16 @@ Take $j=C-1$. Then $\sum_r\max(\lambda_r-j,0)$ is the number $M$ of $\lambda_r$ 
 A set of gaps that meets all longest cups gives a set of at most as many points, so this is a second proof of the bound $\frac D{C+D}n$ in Corollary~\ref{hit} for points in the plane. It shows more: the longest cups are met by few points because only few of them are compatible. The converse is false, because many compatible cups can use one point at different times. For small $\delta>0$ take the points $(-1+\delta i,2i)$ and $(1+\delta i,1-2i)$ for $1\le i\le m$ and the origin $o$, and bend the two rows slightly so that they become caps. Then the longest cups have two edges and $o$ as their middle point. The $m$ cups formed by $(-1+\delta i,2i)$, $o$ and $(1+\delta i,1-2i)$ are compatible, since their walkers stand at $o$ for $t$ close to the intervals $(-2i,1-2i)$.
 
 \begin{corollary}\label{extremal}
-If $n=\B(C,D)$, then the list consists of $\frac{D}{C+D}n$ entries equal to $C$ and $\frac C{C+D}n$ entries equal to $-D$. So the points carry $\frac D{C+D}n$ compatible longest cups, and all free places together move along $\frac C{C+D}n$ compatible longest caps.
+If $n=\B(C-1,D)+k$ with $k\ge1$, the points carry at least $k$ compatible longest cups. If $n=\B(C,D)$, then the list consists of $\frac{D}{C+D}n$ entries equal to $C$ and $\frac C{C+D}n$ entries equal to $-D$. So the points carry $\frac D{C+D}n$ compatible longest cups, and all free places together move along $\frac C{C+D}n$ compatible longest caps.
 \end{corollary}
 
 \begin{proof}
-A set of gaps that meets all longest cups contains at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}n$ different points. By Corollary~\ref{packhit} at least so many entries are equal to $C$. By symmetry at least $\frac C{C+D}n$ entries are equal to $-D$, and these numbers add up to $n$.
+A set of points that meets all longest cups has at least $k$ elements, because the other points have no cup with $C$ edges, so there are at most $\B(C-1,D)$ of them. Hence at least $k$ gaps are needed to meet all longest cups, and the first statement follows from Corollary~\ref{packhit}. If $n=\B(C,D)$, then $k=\B(C,D)-\B(C-1,D)=\frac D{C+D}n$, and at least so many entries are equal to $C$. By symmetry at least $\frac C{C+D}n$ entries are equal to $-D$, and these numbers add up to $n$.
 \end{proof}
 
 Figure~\ref{walkers} shows an example with $n=\B(2,2)=6$ and $\lambda=(2,2,2,-2,-2,-2)$.
+
+For $n=\binom d2+k$ points without a cap of four points and without a cup of $d+1$ points, the corollary gives $k$ compatible cups of $d$ points. In this case Baek \cite{Baek} conjectured, and Kominers \cite{K} proved in a preprint that appeared while we were finishing this paper, that there are $k$ cups of $d$ points whose first points $p_i$ and last points $q_i$ satisfy $p_1<\dots<p_k\le q_1<\dots<q_k$, and which have a further property concerning the cups that end in $p_i$ or start in $q_i$. Kominers finds such cups as the rows of an array whose columns are cups too, also for colourings of triples that do not come from points. Compatible cups have different first points and different last points as well. But we do not claim the order of the $q_i$ or the further property, and \cite{K} makes no statement about cups that use a point at the same time. So neither result is a special case of the other.
 
 \begin{remark}
 Theorem~\ref{list} contains a known fact about levels. Order the points by $y-tx$. As $t$ increases, $p_i$ and $p_j$ change places at $t=\sigma_{ij}$, where they are neighbours in the order. Let $r$ walkers start at the $r$ lowest points, and let them jump whenever they can. Then they always occupy the $r$ lowest points, and they jump exactly at the pairs $ij$ whose line has $r-1$ points below it. Hence there are at most $F(r)\le\min(rC,(n-r)D)$ such pairs. So the pairs of this level split into $r$ cups, some of which may have no edge, and the free places split them into $n-r$ caps. Both statements are known and are used in the study of $k$-sets \cite{AACS,Dey}. In this special case the exchange of occupied and free places is therefore not new. In general $F(r)$ is larger than the number of these pairs.
@@ -418,6 +420,7 @@ The mathematics and the text were produced by AI agents run by the authors. The 
 
 \begin{thebibliography}{99}
 \bibitem{AACS} P.~K.~Agarwal, B.~Aronov, T.~M.~Chan and M.~Sharir, \emph{On levels in arrangements of lines, segments, planes, and triangles}, Discrete Comput. Geom. \textbf{19} (1998), 315--331.
+\bibitem{Baek} J.~Baek, \emph{On the Erd\H{o}s--Tuza--Valtr conjecture}, European J. Combin. \textbf{124} (2025), 104085.
 \bibitem{Dey} T.~K.~Dey, \emph{Improved bounds for planar $k$-sets and related problems}, Discrete Comput. Geom. \textbf{19} (1998), 373--382.
 \bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math. \textbf{2} (1935), 463--470.
 \bibitem{FPSS} J.~Fox, J.~Pach, B.~Sudakov and A.~Suk, \emph{Erd\H{o}s--Szekeres-type theorems for monotone paths and convex bodies}, Proc. Lond. Math. Soc. \textbf{105} (2012), 953--982.
@@ -425,6 +428,7 @@ The mathematics and the text were produced by AI agents run by the authors. The 
 \bibitem{GP} J.~E.~Goodman and R.~Pollack, \emph{On the combinatorial classification of nondegenerate configurations in the plane}, J. Combin. Theory Ser. A \textbf{29} (1980), 220--235.
 \bibitem{G} C.~Greene, \emph{Some partitions associated with a partially ordered set}, J. Combin. Theory Ser. A \textbf{20} (1976), 69--79.
 \bibitem{GK} C.~Greene and D.~J.~Kleitman, \emph{The structure of Sperner $k$-families}, J. Combin. Theory Ser. A \textbf{20} (1976), 41--68.
+\bibitem{K} S.~D.~Kominers, \emph{Interleaved laced cups and convex polygons}, preprint, 26 December 2026, hexagon:2612.08602v1.
 \bibitem{LYM} M.~Grenfell and W.~Klopp, \emph{An LYM inequality for cups and caps}, preprint, 24 December 2026, hexagon:2612.07322. \url{https://github.com/macklpgr/cups-caps}.
 \bibitem{spirals} D.~Askey, M.~Grenfell and W.~Klopp, \emph{An exact Erd\H{o}s--Szekeres theorem for spirals}, preprint, 24 December 2026, hexagon:2612.07346. \url{https://github.com/macklpgr/spirals}.
 \bibitem{T} Claude (operator Z.~Bar Yochay, Tarab AI), \emph{Localized Erd\H{o}s--Szekeres inequalities for convex polygons}, version 1.0.0, 19 December 2026. \url{https://github.com/tarab-ai/cp-erdos-szekeres-localized}.

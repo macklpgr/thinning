@@ -109,6 +109,7 @@ def check(P, gaps=True):
     M = lam.count(c); L = level_pairs(P)
     ok &= all(L[r] <= F[r] <= min(r * c, (n - r) * d) for r in range(n + 1))
     ok &= M * (c + d) <= n * d
+    ok &= M >= n - comb(c - 1 + d, d) and lam.count(-d) >= n - comb(c + d - 1, c)     # many points force many compatible cups
     if gaps:
         S = spans(P, c); ok &= min_hit(S) == M                          # packing = gaps needed to meet all longest cups
         ok &= min_hit([frozenset(v for v, _ in s) for s in S]) <= M     # points needed is at most that
@@ -130,6 +131,14 @@ if __name__ == '__main__':
         n = comb(c + d, c); P = jiggle(extremal(c, d), rng); ok, lam, a, b = check(P, n <= 6)
         good = ok and (a, b) == (c, d) and lam == [c] * (n * d // (c + d)) + [-d] * (n * c // (c + d))
         print(f'extremal set with {n} points: list {lam}, as predicted: {good}'); bad += not good
+    forced = sharp = small = 0
+    for c, d in ((2, 2), (3, 2), (2, 3)):
+        E = jiggle(extremal(c, d), rng)
+        for _ in range(40):
+            P = sorted(rng.sample(E, rng.randrange(comb(c - 1 + d, d) + 1, len(E)))); ok, lam, a, b = check(P, False)
+            k = len(P) - comb(a - 1 + b, b); forced += k > 0; sharp += k > 0 and lam.count(a) == k; small += lam.count(a) <= k; bad += not ok
+    print(f'parts of extremal sets: 120 tested, {forced} with n = B(C-1,D)+k and k > 0, exactly k compatible longest cups in {sharp};',
+          f'the false claim "always more than k" fails for {small}')
     for m in (2, 3):
         P = fan(m); ok, lam, c, d = check(P); S = [frozenset(v for v, _ in s) for s in spans(P, c)]
         good = ok and generic(P) and c == 2 and lam.count(2) == m and min_hit(S) == 1

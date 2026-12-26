@@ -112,7 +112,8 @@ def test(P, count):
     F, cups, N, nets = best(P, s, bad); G, caps, _, _ = best([(x, -y) for x, y in P], {e: -t for e, t in s.items()}, bad)
     C, D = max(m for m, _ in cups), max(m for m, _ in caps); lam = [F[r] - F[r - 1] for r in range(1, n + 1)]
     bad.append(not (all(G[n - r] == F[r] for r in range(n + 1)) and lam == sorted(lam, reverse=True) and F[n] == 0
-                    and lam[0] == C and lam[-1] == -D and lam.count(C) * (C + D) <= D * n))
+                    and lam[0] == C and lam[-1] == -D and lam.count(C) * (C + D) <= D * n
+                    and lam.count(C) >= n - comb(C - 1 + D, D) and lam.count(-D) >= n - comb(C + D - 1, C)))
     for j in range(-D - 2, C + 3):
         r = sum(x > j for x in lam); N.arcs = nets[r]; p = N.prices(r, j)
         fair = lambda p: all(sum(p.get(g, 0) for g in gs) >= m - j for m, gs in cups)
