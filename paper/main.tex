@@ -10,6 +10,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{question}[theorem]{Question}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \DeclareMathOperator{\Prob}{\mathbf P}
@@ -30,11 +31,11 @@
 
 \begin{document}
 \begin{abstract}
-Colour each triple of a finite ordered set positive or negative, and let $c(v)$ and $d(v)$ be the largest numbers of edges of a positive and of a negative monotone path through $v$. We show that for all $a,b\ge0$ there is a random subset in which positive paths have at most $a$ edges and negative paths at most $b$, and which contains every vertex $v$ with probability exactly
+Colour each triple of a finite ordered set positive or negative, and let $c(v)$ and $d(v)$ be the largest numbers of edges of a positive and of a negative monotone path through $v$. We show that for all integers $a,b\ge0$ there is a random subset in which positive paths have at most $a$ edges and negative paths at most $b$, and which contains every vertex $v$ with probability exactly
 \[
 \binom{a'+b'}{a'}\bigg/\binom{c(v)+d(v)}{c(v)},\qquad a'=\min(a,c(v)),\quad b'=\min(b,d(v)).
 \]
-This is best possible for every pair of lengths, and the natural analogue for three colours is false. The case $a=b=0$ is an LYM inequality that contains the cups--caps theorem of Erd\H{o}s and Szekeres. Reducing one length by one shows that if the longest paths have $C$ and $D$ edges, then some $D/(C+D)$ of the vertices meet all longest positive paths. If a colouring has one vertex fewer than the maximum, every vertex still lies on a longest path of each colour. For points in the plane we also prove a duality for packings: the largest total lengths of $r$ compatible cups, and of $s$ compatible caps, are read off from the two ends of one non-increasing list of integers with sum zero.
+This is best possible for every pair of positive lengths, and the natural analogue for three colours is false. The case $a=b=0$ is an LYM inequality that contains the cups--caps theorem of Erd\H{o}s and Szekeres. Reducing one length by one shows that if the longest paths have $C$ and $D$ edges, then a set of at most $D/(C+D)$ of the vertices meets all longest positive paths. If a colouring has one vertex fewer than the maximum, every vertex still lies on a longest path of each colour. For points in the plane we also prove a duality for packings: the largest total lengths of $r$ compatible cups, and of $s$ compatible caps, are read off from the two ends of one non-increasing list of integers with sum zero.
 \end{abstract}
 \maketitle
 
@@ -54,7 +55,7 @@ Let $a,b\ge0$ be integers. For every finite ordered set $V$ and every two-colour
 \begin{equation}\label{prob}
 \Prob(v\in R)=\frac{\B\bigl(\min(a,c(v)),\min(b,d(v))\bigr)}{\B(c(v),d(v))}\qquad\text{for every }v\in V .
 \end{equation}
-For all $c,d\ge1$ there is a set of points in the plane with $c(v)=c$ and $d(v)=d$ for every $v$ for which \eqref{prob} is best possible: no random subset with these bounds on its paths has at least this probability for every point and a larger one for some point.
+For all integers $c,d\ge1$ there is a set of points in the plane with $c(v)=c$ and $d(v)=d$ for every $v$ for which \eqref{prob} is best possible: no random subset with these bounds on its paths has at least this probability for every point and a larger one for some point.
 \end{theorem}
 
 So the vertex $v$ pays only for the paths that pass through it. The probability is $1$ if $c(v)\le a$ and $d(v)\le b$. If $c$ and $d$ are the global maxima and $a\le c$, $b\le d$, then \eqref{prob} is at least $\B(a,b)/\B(c,d)$ for every $v$, since the right-hand side of \eqref{prob} does not increase when $c(v)$ or $d(v)$ grows (Section~\ref{proof}).
@@ -84,7 +85,7 @@ Let $|V|\ge2$. Some set of at most
 vertices meets every longest positive path.
 \end{corollary}
 
-If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there are no such levels on the vertices. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It gives no bound on the size of the set. For points on a lacunary spiral, where the paths are replaced by chains of rays, at most $s$ rays meet all chains with $s$ rays if $s$ is the largest number of rays in a chain \cite[Theorem~2]{spirals}.
+If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there need not be such levels: if $|V|=3$ and the triple is negative, then $C=1$ and every pair is a longest positive path, so two levels are not enough. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It does not give the bound of Corollary~\ref{hit} for the size of the set. For points on a lacunary spiral, where the paths are replaced by chains of rays, at most $s$ rays meet all chains with $s$ rays if $s$ is the largest number of rays in a chain \cite[Theorem~2]{spirals}.
 
 The last consequence concerns colourings that are almost as large as possible.
 
@@ -149,7 +150,7 @@ Follow a longest positive path. Put the label $0$ in front of its first vertex a
 \node[left,text=mid] at (-.75,5.4) {\footnotesize$C+D$};
 \end{scope}
 \end{tikzpicture}
-\caption{The labels of the edges along two paths. The threshold $s$ puts the filled vertex into $P$ and the open one into $Q$.}
+\caption{The labels of the edges along two paths (schematic). The threshold $s$ puts the filled vertex into $P$ and the open one into $Q$.}
 \label{cross}
 \end{figure}
 
@@ -222,7 +223,7 @@ Every subset of $R$ has the required bounds on its paths. So we may delete each 
 For the last statement let $c,d\ge1$ and take a set of $\B(c,d)$ points in the plane whose cups have at most $c$ edges and whose caps have at most $d$ edges \cite{ES35}. By Corollary~\ref{lym} every term of the sum there equals $\B(c,d)^{-1}$. Since $c,d\ge1$, the number $\B(c',d')$ is smaller than $\B(c,d)$ if $c'\le c$, $d'\le d$ and $(c',d')\ne(c,d)$, so $c(v)=c$ and $d(v)=d$ for every $v$. A set whose cups have at most $a$ and whose caps have at most $b$ edges contains at most $\B(\min(a,c),\min(b,d))$ of the points. Hence the average of $\Prob(v\in R)$ over all points is at most $\rho(c,d)$ for every such random subset, and if no probability is smaller than $\rho(c,d)$, then all of them are equal to it.\qed
 
 \begin{remark}
-For given weights $w(v)\ge0$, one can choose in each step the threshold that keeps the largest value of $\sum_vw(v)\rho(c(v),d(v))$, computed in the remaining set. This finds a set as in Corollary~\ref{weights} in polynomial time. There are at most $\binom{|V|}2+1$ different thresholds in a step, and at most $C+D$ steps. Negative weights can be replaced by $0$ if one removes their vertices from the result.
+For given weights $w(v)\ge0$, one can choose in each step the threshold that keeps the largest value of $\sum_vw(v)\rho(c(v),d(v))$, computed in the remaining set. This finds a set as in Corollary~\ref{weights} in polynomial time. It is enough to try one threshold between any two consecutive labels. These are at most $\binom{|V|}2+1$ in a step, and there are at most $C+D$ steps. Negative weights can be replaced by $0$ if one removes their vertices from the result.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{hit}]
@@ -231,7 +232,7 @@ By Lemma~\ref{step} the expected size of $P$ is at most the left-hand side. Sinc
 
 \begin{proof}[Proof of Corollary~\ref{oneshort}]
 If $D\le1$, then no triple is negative, so $V$ itself is a positive path and $c(v)=C$ and $d(v)=D$ for all $v$. The case $C\le1$ is the same. Let $C,D\ge2$.
-Let $N=\B(C,D)$ and $\varepsilon=N-|V|\le1$. Apply Theorem~\ref{main} with $a=C$ and $b=1$. A triple in $R$ that is negative would be a negative path with two edges, so all triples in $R$ are positive and $R$ itself is a positive path. Hence $|R|\le C+1$, and if $v\in R$ then $|R|\le c(v)+1$. Put
+Let $N=\B(C,D)$ and $\varepsilon=N-|V|\le1$. Apply Theorem~\ref{main} with $a=C$ and $b=1$. A triple in $R$ that is negative would be a negative path with two edges, so all triples in $R$ are positive and $R$, if it is not empty, is a positive path. Hence $|R|\le C+1$, and if $v\in R$ then $|R|\le c(v)+1$. Put
 \[
 \eta_v=\frac N{C+1}\Prob(v\in R)=\frac{N}{C+1}\cdot\frac{c(v)+1}{\B(c(v),d(v))} .
 \]
@@ -263,7 +264,7 @@ for all $r$. In particular $\lambda_1=C$ and $\lambda_n=-D$. For every integer $
 \begin{proof}
 Let $r$ walkers move along compatible cups. At every time $n-r$ points are free. When a walker jumps from $p_i$ to $p_j$, where $i<j$, the free place moves from $p_j$ to $p_i$. So the free places move like $n-r$ walkers who go to the left while the slope increases, that is, along $n-r$ compatible caps with the same total number of edges. The same argument leads from caps back to cups. This proves $G(n-r)=F(r)$.
 
-We describe the walkers by a flow. For each pair $i<j$ take two nodes $(i,ij)$ and $(j,ij)$ and an arc from the first to the second. These arcs are the jumps. For each $i$ order the nodes $(i,\cdot)$ by slope, and take an arc from each of them to the next one, an arc from a source to the first one and an arc from the last one to a sink. These arcs are the gaps of $p_i$, and they get capacity $1$. The network has no directed cycles, and the paths from the source to the sink are the cups. An integral flow of value $r$ is the same as $r$ compatible cups, and its number of jumps is their total number of edges. By the integrality of flows, $F(r)$ is the largest number of jumps of a flow of value $r$, whether integral or not. As the optimal value of a linear program, it is a concave function of $r$. So the differences $\lambda_r=F(r)-F(r-1)$ do not increase. Moreover $F(0)=0$, and $F(n)=G(0)=0$. The formula for $G$ follows from $G(r)=F(n-r)$. Finally $\lambda_1=F(1)=C$ and $-\lambda_n=G(1)=D$.
+We describe the walkers by a flow, which is a standard way to treat disjoint paths. For each pair $i<j$ take two nodes $(i,ij)$ and $(j,ij)$ and an arc from the first to the second. These arcs are the jumps. For each $i$ order the nodes $(i,\cdot)$ by slope, and take an arc from each of them to the next one, an arc from a source to the first one and an arc from the last one to a sink. These arcs are the gaps of $p_i$, and they get capacity $1$. The network has no directed cycles, and the paths from the source to the sink are the cups. An integral flow of value $r$ is the same as $r$ compatible cups, and its number of jumps is their total number of edges. By the integrality of flows, $F(r)$ is the largest number of jumps of a flow of value $r$, whether integral or not. As the optimal value of a linear program, it is a concave function of $r$. So the differences $\lambda_r=F(r)-F(r-1)$ do not increase. Moreover $F(0)=0$, and $F(n)=G(0)=0$. The formula for $G$ follows from $G(r)=F(n-r)$. Finally $\lambda_1=F(1)=C$ and $-\lambda_n=G(1)=D$.
 
 For the last statement note that $\sum_r\max(\lambda_r-j,0)$ is the largest value of $F(r)-jr$. If $p$ is as in the statement, $r$ compatible cups with $m_1,\dots,m_r$ edges satisfy $\sum_k(m_k-j)\le\sum_gp(g)$, because they occupy disjoint sets of gaps. Conversely, the largest value of the number of jumps minus $j$ times the value of the flow is the optimum of a linear program whose matrix is the incidence matrix of a directed graph with some unit rows added, and hence totally unimodular. So the dual program has an integral optimal solution. It consists of a potential $\pi$ on the nodes and nonnegative integers $p(g)$ on the gaps with $\sum_gp(g)$ equal to the optimum, such that $\pi$ increases by at least $1$ along each jump, by at least $-p(g)$ along each gap $g$, and by at most $j$ from the source to the sink. Adding this up along a cup with $m$ edges gives $j\ge m-\sum p(g)$, where the sum is over the gaps that the cup occupies.
 \end{proof}
@@ -322,7 +323,7 @@ Figure~\ref{walkers} shows an example with $n=\B(2,2)=6$ and $\lambda=(2,2,2,-2,
 Theorem~\ref{list} contains a known fact about levels. Order the points by $y-tx$. As $t$ increases, $p_i$ and $p_j$ change places at $t=\sigma_{ij}$, where they are neighbours in the order. Let $r$ walkers start at the $r$ lowest points, and let them jump whenever they can. Then they always occupy the $r$ lowest points, and they jump exactly at the pairs $ij$ whose line has $r-1$ points below it. Hence there are at most $F(r)\le\min(rC,(n-r)D)$ such pairs. The covering of a level by convex and concave chains that appears here is used in the study of $k$-sets \cite{AACS,Dey}. In general $F(r)$ is larger than the number of these pairs.
 \end{remark}
 
-The proof of Theorem~\ref{list} uses only the order of the slopes. It holds for generalized configurations, where the slopes are replaced by the switches of a simple allowable sequence \cite{GP}. It does not extend to all two-colourings of triples, since the triples need not come from any order of the pairs.
+The proof of Theorem~\ref{list} uses only the order of the slopes. It holds for generalized configurations, where the slopes are replaced by the switches of a simple allowable sequence \cite{GP}. It does not apply to all two-colourings of triples, since the colours need not come from any order of the pairs.
 
 \section{More colours}\label{more}
 
@@ -332,7 +333,17 @@ Let the triples of $V$ be coloured with $q$ colours, and let $c_i(v)$ be the lar
 Let $|V|\ge2$. Is $\sum_{v\in V}J(c_1(v),\dots,c_q(v))^{-1}\le1$ for every colouring of the triples of $V$ with $q\ge3$ colours?
 \end{question}
 
-We checked this by computer for all colourings with three colours on at most $6$ vertices. The number $J(c_1,\dots,c_q)$ also suggests an analogue of Theorem~\ref{main}: if all paths of colour $i$ have at most $c_i$ edges, there could be a random subset in which they have at most $a_i\le c_i$ edges and which contains each vertex with probability $J(a_1,\dots,a_q)/J(c_1,\dots,c_q)$. This is false for three colours. For $(c_1,c_2,c_3)=(2,2,2)$ and $(a_1,a_2,a_3)=(1,2,2)$ the ratio is $6/20$, and we have the following.
+\begin{proposition}\label{six}
+The answer is yes if $|V|\le6$, for every number of colours.
+\end{proposition}
+
+\begin{proof}
+A side of length $1$ does not change the number of down-sets. We use $J(2)=3$, $J(3)=4$, $J(2,2)=6$ and $J(3,2)=10$, and that $J$ does not decrease when a side grows. If at most two colours occur, the statement follows from Corollary~\ref{lym}. This settles $|V|\le3$. Let $|V|\ge4$. We call a vertex \emph{pure} if all triples that contain it have the same colour. The term of a pure vertex is at most $1/J(2)=1/3$, and the term of any other vertex is at most $1/J(2,2)=1/6$. Two pure vertices lie in a common triple, so all pure vertices have the same colour, say red. If at most three vertices are not pure, then at most one triple is not red, and at most two colours occur. If no vertex is pure, the sum is at most $6/6$. In the remaining cases one vertex is pure and four are not, with the sum at most $\frac13+\frac46=1$, or $|V|=6$ and one or two vertices are pure.
+
+Let $|V|=6$. Suppose first that a pure vertex is neither the first nor the last vertex, or that the first and the last vertex are both pure. Then every vertex lies in a set of four vertices for which both consecutive triples contain a pure vertex. So every vertex lies on a red path with three edges. The terms are at most $1/J(3)=\frac14$ for the pure vertices and at most $1/J(3,2)=\frac1{10}$ for the others, and the sum is at most $\frac24+\frac4{10}<1$. Otherwise there is exactly one pure vertex $p$, and it is the first or the last one. If some triple $xyz$ without $p$ is red, then $p$ and $x,y,z$ form a red path with three edges, and the sum is at most $\frac14+\frac3{10}+\frac26<1$. If no triple without $p$ is red, we apply the case of five vertices to $V\setminus\{p\}$, where red does not occur. It says that $\sum_v1/H_v\le1$, where $H_v\ge3$ is the number of down-sets of a product of chains whose sides are the lengths for the other colours in $V\setminus\{p\}$. In $V$ the red length of $v\ne p$ is at least $2$. So the number of down-sets that belongs to $v$ is at least the number of pairs $A\subseteq B$ of down-sets of the smaller product. There are $2H_v-1$ such pairs with $A=\varnothing$ or with $B$ the whole product, and at least one more with $A=B$, since $H_v\ge3$. So the sum is at most $\frac13+\frac12<1$.
+\end{proof}
+
+The number $J(c_1,\dots,c_q)$ also suggests an analogue of Theorem~\ref{main}: if all paths of colour $i$ have at most $c_i$ edges, there could be a random subset in which they have at most $a_i$ edges, where $1\le a_i\le c_i$, and which contains each vertex with probability $J(a_1,\dots,a_q)/J(c_1,\dots,c_q)$. This is false for three colours. For $(c_1,c_2,c_3)=(2,2,2)$ and $(a_1,a_2,a_3)=(1,2,2)$ the ratio is $6/20$, and we have the following.
 
 \begin{theorem}\label{three}
 The triples of an ordered set with $14$ elements can be coloured red, green and blue so that every path of one colour has at most two edges and every five vertices contain a red triple.
@@ -341,7 +352,30 @@ The triples of an ordered set with $14$ elements can be coloured red, green and 
 A subset in which red paths have at most one edge contains no red triple. So here it has at most four vertices, and no random subset of this kind contains each vertex with a probability greater than $4/14<6/20$.
 
 \begin{proof}
-Table~\ref{digits} gives a digit from $1$ to $8$ for each pair $i<j$. Write the digit minus one as three binary digits, the \emph{bits} of the pair. Colour a triple $u<v<w$ red if the first bit is $0$ at $uv$ and $1$ at $vw$. Otherwise colour it green if this is true for the second bit, and otherwise blue. In the third case the third bit is $0$ at $uv$ and $1$ at $vw$. This holds for all triples to which it applies, which is also a finite check. Two consecutive triples $uvw$ and $vwx$ cannot have the same colour, since the corresponding bit would be both $1$ and $0$ at $vw$. So every path of one colour has at most two edges. Finally, each of the $2002$ sets of five vertices contains a red triple. We did both checks by computer.
+Table~\ref{digits} gives a digit from $1$ to $8$ for each pair $i<j$. Write the digit minus one as three binary digits, the \emph{bits} of the pair. Colour a triple $u<v<w$ red if the first bit is $0$ at $uv$ and $1$ at $vw$. Otherwise colour it green if this is true for the second bit, and otherwise blue if it is true for the third bit. We have to show that one of the three cases always applies. For a middle vertex $v$ consider the digits of the pairs $uv$ with $u<v$ for which the set of bits equal to $1$ is maximal, and the digits of the pairs $vw$ with $w>v$ for which this set is minimal. They are as follows.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r|*{12}{c}}
+$v$&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+maximal, $uv$&1&3&2&5&3,5&2,5&2,7&3,6&6,7&4,7&4,6&4,6,7\\
+minimal, $vw$&2,3,5&2,5&3,5&2,3&2,7&3,6&4,6&4,7&4&6&7&8
+\end{tabular}
+\end{center}
+In no column is a set of the second row contained in a set of the first row. So for all $u<v<w$ some bit is $0$ at $uv$ and $1$ at $vw$. Two consecutive triples $uvw$ and $vwx$ cannot have the same colour, since the corresponding bit would be both $1$ and $0$ at $vw$. So every path of one colour has at most two edges.
+
+It remains to show that a set $S$ without a red triple has at most four elements. Here only the first bit matters. It is $1$ for the digits $5$ to $8$, and we call such a pair a $1$-pair and the others $0$-pairs. Let $A$ be the set of all $v\in S$ that form $1$-pairs with all smaller elements of $S$. If $v\in S\setminus A$, then $uv$ is a $0$-pair for some $u\in S$, so $v$ forms only $0$-pairs with the larger elements of $S$, since there is no red triple. So all of these are in $S\setminus A$ too. Hence for some $k$ we have $A\subseteq\{1,\dots,k\}$ and $S\setminus A\subseteq\{k+1,\dots,14\}$. All pairs in $A$ are $1$-pairs and all pairs in $S\setminus A$ are $0$-pairs. We claim that $|A|$ and $|S\setminus A|$ are at most
+\begin{center}\small
+\begin{tabular}{r|ccccc}
+$k$&0&1--4&5--9&10--13&14\\\hline
+$|A|$&0&1&2&3&4\\
+$|S\setminus A|$&4&3&2&1&0
+\end{tabular}
+\end{center}
+so that $|S|\le4$ in all cases.
+
+For the first row, there are only $0$-pairs in $\{1,2,3,4\}$. The smaller elements that form a $1$-pair with $5,6,7,8,9$ are $\{1,2,3,4\}$, $\{1,2,3\}$, $\{1,2,4\}$, $\{4,6\}$ and $\{3,7,8\}$, and these sets contain only $0$-pairs. So $\{1,\dots,9\}$ contains no three elements with only $1$-pairs. For $10$ and $11$ the smaller elements that form $1$-pairs with them are at most $9$. For $12$ they are $4,6,8,11$, with the $1$-pairs $\{4,8\}$ and $\{6,8\}$. For $13$ they are $1,2,5,6,7,11,12$, where the $1$-pairs are those between $\{1,2\}$ and $\{5,6,7\}$ and the pairs $\{6,12\}$, $\{7,11\}$ and $\{11,12\}$. In no case do three of them form only $1$-pairs. So $\{1,\dots,13\}$ contains no four elements with only $1$-pairs, and the element $14$ adds at most one.
+
+For the second row, there are only $1$-pairs in $\{11,12,13,14\}$. The larger elements that form a $0$-pair with $6,7,8,9,10$ are $\{7,9,11\}$, $\{8,12\}$, $\{11,13,14\}$, $\{12,13,14\}$ and $\{11,12,13,14\}$, and these sets contain only $1$-pairs. So $\{6,\dots,14\}$ contains no three elements with only $0$-pairs. If four elements of $\{2,\dots,14\}$ had only $0$-pairs, the two smallest would be at most $5$, and they would be two of $2,3,4$, since $5$ forms $1$-pairs with these. The larger elements that form $0$-pairs with both elements of $\{2,3\}$, $\{2,4\}$ and $\{3,4\}$ are $\{4,8,12\}$, $\{9,11\}$ and $\{13,14\}$, and these sets contain only $1$-pairs. So this is impossible, and the element $1$ adds at most one.
 \end{proof}
 
 \begin{table}[ht]
@@ -368,13 +402,13 @@ $i\backslash j$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\\hline
 \label{digits}
 \end{table}
 
-The question about the sum remains open. A proof cannot use three disjoint sets in place of the sets $P$ and $Q$ of Lemma~\ref{step}. There is a colouring with $c_1=c_2=c_3=2$ on $J(2,2,2)=20$ vertices, and a set that meets all longest paths of one colour leaves at most $J(1,2,2)=6$ of them, so no two such sets are disjoint.
+The question about the sum remains open for $|V|\ge7$. One cannot simply use three disjoint sets in place of the sets $P$ and $Q$ of Lemma~\ref{step}. There is a colouring with $c_1=c_2=c_3=2$ on $J(2,2,2)=20$ vertices, and a set that meets all longest paths of one colour leaves at most $J(1,2,2)=6$ vertices, so no two such sets are disjoint.
 
 \section{Formalization and checks}\label{formal}
 
 Theorem~\ref{main} with the exact probabilities \eqref{prob}, Corollaries~\ref{lym}, \ref{weights}, \ref{hit} and \ref{oneshort}, and the fact that \eqref{prob} is best possible for every colouring with $\B(c,d)$ vertices and paths of at most $c$ and $d$ edges, where $c,d\ge1$, are proved in Lean~4 with Mathlib. Lemma~\ref{step} is proved in the form that there are random disjoint sets $P$ and $Q$ with the stated properties. The formal definitions of path, $c$ and $d$ are the ones above. Probabilities are finite sums of rational numbers, and the random threshold is replaced by a uniform choice from finitely many. The proof uses only the three standard axioms of Lean and no compiled computation. Not formalized are the existence of a planar point set with $\B(c,d)$ points, which is the theorem of \cite{ES35}, the results of Sections~\ref{pack} and~\ref{more}, the remarks, and the statements in the text after Corollaries~\ref{hit} and~\ref{oneshort}.
 
-Separately, we tested the results with exact arithmetic. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For all colourings on at most $7$ vertices among these, and for one random pair $a,b$ each, it also computes the distribution of $R$ before the last deletion and checks that no probability is smaller than \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Corollary~\ref{packhit}, Corollary~\ref{extremal}, the remark on levels, and Theorem~\ref{list} except for the statement on prices, which it checks for $j=C-1$ only. Two more programs do the test for three colours and check Theorem~\ref{three}. No violation was found. Only the finite checks in the proof of Theorem~\ref{three} depend on a program.
+Separately, we tested the results by computer, with exact arithmetic unless we say otherwise. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For all colourings on at most $7$ vertices among these, and for one random pair $a,b$ each, it also computes the distribution of $R$ before the last deletion and checks that no probability is smaller than \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Corollary~\ref{packhit}, Corollary~\ref{extremal}, the remark on levels, and Theorem~\ref{list} except for the statement on prices, which it checks for $j=C-1$ only. Two more programs compute the sum in Section~\ref{more} for all colourings with three colours on at most $6$ vertices and check Theorem~\ref{three}. The first of them uses floating-point numbers, and exact fractions when a sum is close to $1$. No violation was found. None of the proofs depends on a program.
 
 The code is at \url{https://github.com/macklpgr/thinning}.
 

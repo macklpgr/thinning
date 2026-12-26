@@ -1,4 +1,4 @@
-"""Theorem 11: three colours on 14 vertices. All paths of one colour have at most 2 edges, and every 5 vertices contain
+"""Theorem 12: three colours on 14 vertices. All paths of one colour have at most 2 edges, and every 5 vertices contain
 a red triple. The table is the one in the paper: row i lists the digits of the pairs i,j for j = i+1,...,14. The digit
 k stands for the three bits of k-1. A triple u<v<w gets the first colour whose bit is 0 at uv and 1 at vw."""
 from itertools import combinations
