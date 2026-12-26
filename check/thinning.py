@@ -2,7 +2,7 @@
 
 The vertices are 0..n-1 and every triple has colour 1 (positive) or 0 (negative). For each interval between two
 labels the program builds the sets P and Q path by path and checks that they meet all longest paths, that they are
-disjoint, and that each vertex has at most the claimed probability. Then it runs the recursion in the proof of
+disjoint, and that each vertex has at most the claimed probability, also in the sharper form of the remark after the lemma. Then it runs the recursion in the proof of
 Theorem 1 with random targets a, b and exact fractions, and compares the result with the formula.
 Control: with a damaged label rule the same test has to fail.
 """
@@ -47,8 +47,15 @@ def step(V,col,mutate=False):
         for p in neg:
             lab=[Q(S)]+[t[p[i],p[i+1]] for i in range(A)]+[Q(0)]; m={p[i] for i in range(A+1) if lab[i]>s>lab[i+1]}; ok&=bool(m); N|=m
         ok&=not(P&N); res.append(((hi-lo)/S,P,N))
+    star=[[0]*n,[0]*n]                      # the remark after Lemma 6: only edges on longest paths of the other colour count
+    for c,full in ((0,pos),(1,neg)):
+        for p in full:
+            for e in zip(p,p[1:]):
+                for v in e: star[c][v]=max(star[c][v],bef[c][e]+aft[c][e]+1)
     for v in range(n):
         pp=sum(w for w,P,N in res if v in P); qq=sum(w for w,P,N in res if v in N)
+        ok&= star[0][v]<=loc[0][v] and star[1][v]<=loc[1][v] and pp*(U+star[0][v])<=star[0][v] and qq*(A+star[1][v])<=star[1][v]
+        if not mutate: sharper[0]+=(loc[1][v]==U and star[0][v]<loc[0][v])+(loc[0][v]==A and star[1][v]<loc[1][v])
         ok&= pp<=(Q(loc[0][v],U+loc[0][v]) if loc[1][v]==U else 0) and qq<=(Q(loc[1][v],A+loc[1][v]) if loc[0][v]==A else 0)
     return ok,res,U,A,loc
 def thin(col,n,a,b):
@@ -64,7 +71,7 @@ def thin(col,n,a,b):
             for k,x in go(W).items(): out[k]=out.get(k,0)+w*x
         return out
     return go(tuple(range(n)))
-random.seed(1226); tests=bad=mut=deep_sets=0
+random.seed(1226); tests=bad=mut=deep_sets=0; sharper=[0]
 def by_listing(col,n):
     """the longest paths through each vertex, found by listing all increasing sequences"""
     L=[[0]*n,[0]*n]
@@ -104,4 +111,5 @@ for n,k in ((6,500),(7,200),(8,70),(9,20)):
             col={(i,j,l):int((P[j][0]-P[i][0])*(P[l][1]-P[i][1])>(P[j][1]-P[i][1])*(P[l][0]-P[i][0])) for i,j,l in T}
         run(col,n,n<=7)
 print('random colourings and point sets on 6-9:',tests-t0,'violations',bad-b0,'| random subsets checked:',deep_sets)
+print('the bound in the remark after Lemma 6 also holds and is smaller in',sharper[0],'cases')
 sys.exit(bad>0)

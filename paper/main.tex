@@ -194,6 +194,10 @@ For every edge $x$ the denominator in the definition of $t_x$ is at most $C+D$, 
 Now reverse the order of $V$. The labels $t_x$ become $C+D-t_x$, so the same two paths, read backwards, put $v$ into $P$ and $Q$ for the threshold $C+D-s$. The roles of $v$ are now $C-i$ and $D-j$. So \eqref{half} becomes $C+D-s>C-i+j$, that is, $s<i+D-j$, a contradiction.
 \end{proof}
 
+\begin{remark}
+The proof uses the number $d(v)$ only for edges $e$ at $v$ that lie on a longest positive path, in the form $\ell'_e+r'_e+1\le d(v)$. So $d(v)$ can be replaced by $d^*(v)$, the largest number of edges of a negative path that contains such an edge $e$. With the same change Corollary~\ref{hit} holds with $d^*(v)$ in place of $d(v)$, which can be smaller.
+\end{remark}
+
 \section{Proof of Theorem~\ref{main}}\label{proof}
 
 Fix $a$ and $b$ and write
