@@ -34,7 +34,7 @@ Colour each triple of a finite ordered set positive or negative, and let $c(v)$ 
 \[
 \binom{a'+b'}{a'}\bigg/\binom{c(v)+d(v)}{c(v)},\qquad a'=\min(a,c(v)),\quad b'=\min(b,d(v)).
 \]
-This is best possible for every pair of lengths, and the natural analogue for three colours is false. The case $a=b=0$ is an LYM inequality that contains the cups--caps theorem of Erd\H{o}s and Szekeres. Reducing one length by one shows that if the longest paths have $C$ and $D$ edges, then some $D/(C+D)$ of the vertices meet all longest positive paths. If a colouring has one vertex fewer than the maximum, every vertex still lies on a longest path of each colour. For points in the plane we also prove a duality for packings: the largest total lengths of $r$ compatible cups, and of $s$ compatible caps, are read off from the two ends of one decreasing list of integers with sum zero.
+This is best possible for every pair of lengths, and the natural analogue for three colours is false. The case $a=b=0$ is an LYM inequality that contains the cups--caps theorem of Erd\H{o}s and Szekeres. Reducing one length by one shows that if the longest paths have $C$ and $D$ edges, then some $D/(C+D)$ of the vertices meet all longest positive paths. If a colouring has one vertex fewer than the maximum, every vertex still lies on a longest path of each colour. For points in the plane we also prove a duality for packings: the largest total lengths of $r$ compatible cups, and of $s$ compatible caps, are read off from the two ends of one non-increasing list of integers with sum zero.
 \end{abstract}
 \maketitle
 
@@ -59,7 +59,7 @@ For all $c,d\ge1$ there is a set of points in the plane with $c(v)=c$ and $d(v)=
 
 So the vertex $v$ pays only for the paths that pass through it. The probability is $1$ if $c(v)\le a$ and $d(v)\le b$. If $c$ and $d$ are the global maxima and $a\le c$, $b\le d$, then \eqref{prob} is at least $\B(a,b)/\B(c,d)$ for every $v$, since the right-hand side of \eqref{prob} does not increase when $c(v)$ or $d(v)$ grows (Section~\ref{proof}).
 
-We collect some consequences. The first is the main result of \cite{LYM}. With $a=b=0$ the set $R$ has at most one element, so the probabilities add up to at most one.
+We collect some consequences. The first was conjectured in \cite[Conjecture~7]{T} and is the main result of \cite{LYM}. With $a=b=0$ the set $R$ has at most one element, so the probabilities add up to at most one.
 
 \begin{corollary}[\cite{LYM}]\label{lym}
 $\displaystyle\sum_{v\in V}\B(c(v),d(v))^{-1}\le1$. In particular $|V|\le\B(c,d)$ if $c(v)\le c$ and $d(v)\le d$ for all $v$.
@@ -74,7 +74,7 @@ Let $w(v)$ be a real number for each $v\in V$. Some $R\subseteq V$ whose positiv
 \]
 \end{corollary}
 
-Let $C=\max_vc(v)$ and $D=\max_vd(v)$, with $C=D=0$ if $V$ is empty. A \emph{longest} positive path is one with $C$ edges, and a longest negative path is one with $D$ edges. For $a=C-1$ and $b=D$ the complement of $R$ meets every longest positive path, and \eqref{prob} says that it contains $v$ with probability $d(v)/(C+d(v))$ if $c(v)=C$ and $0$ otherwise.
+Let $C=\max_vc(v)$ and $D=\max_vd(v)$, with $C=D=0$ if $V$ is empty. A \emph{longest} positive path is one with $C$ edges, and a longest negative path is one with $D$ edges. Let $|V|\ge2$, so that $C,D\ge1$. For $a=C-1$ and $b=D$ the complement of $R$ meets every longest positive path, and \eqref{prob} says that it contains $v$ with probability $d(v)/(C+d(v))$ if $c(v)=C$ and $0$ otherwise.
 
 \begin{corollary}\label{hit}
 Let $|V|\ge2$. Some set of at most
@@ -84,7 +84,7 @@ Let $|V|\ge2$. Some set of at most
 vertices meets every longest positive path.
 \end{corollary}
 
-If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there are no such levels on the vertices. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It gives no bound on the size of the set. For points on a fast spiral, where the paths are replaced by chains of rays, a stronger bound is known \cite[Theorem~2]{spirals}.
+If $|V|=\B(C,D)$, at least $\B(C,D)-\B(C-1,D)=\frac D{C+D}|V|$ vertices are needed, so the bound is sharp. For the longest increasing subsequences of a sequence the corresponding fact is easy, because the terms can be sorted into levels. For paths in triples there are no such levels on the vertices. A splitting lemma in \cite[Lemma~2]{T} is related: the set of last points of all positive paths that are longest through one of their points meets every such path, and its complement meets every negative path of this kind. It gives no bound on the size of the set. For points on a lacunary spiral, where the paths are replaced by chains of rays, at most $s$ rays meet all chains with $s$ rays if $s$ is the largest number of rays in a chain \cite[Theorem~2]{spirals}.
 
 The last consequence concerns colourings that are almost as large as possible.
 
@@ -233,20 +233,20 @@ By Lemma~\ref{step} the expected size of $P$ is at most the left-hand side. Sinc
 If $D\le1$, then no triple is negative, so $V$ itself is a positive path and $c(v)=C$ and $d(v)=D$ for all $v$. The case $C\le1$ is the same. Let $C,D\ge2$.
 Let $N=\B(C,D)$ and $\varepsilon=N-|V|\le1$. Apply Theorem~\ref{main} with $a=C$ and $b=1$. A triple in $R$ that is negative would be a negative path with two edges, so all triples in $R$ are positive and $R$ itself is a positive path. Hence $|R|\le C+1$, and if $v\in R$ then $|R|\le c(v)+1$. Put
 \[
-\rho_v=\frac N{C+1}\Prob(v\in R)=\frac{N}{C+1}\cdot\frac{c(v)+1}{\B(c(v),d(v))} .
+\eta_v=\frac N{C+1}\Prob(v\in R)=\frac{N}{C+1}\cdot\frac{c(v)+1}{\B(c(v),d(v))} .
 \]
-Here we used that $c(v)\le C$ and $d(v)\ge1$. By the monotonicity of $\rho$ we have $\rho_v\ge1$, with equality if $c(v)=C$ and $d(v)=D$. The expected value of $C+1-|R|$ is $\frac{C+1}N\bigl(N-\sum_u\rho_u\bigr)=\frac{C+1}N\bigl(\varepsilon-\sum_u(\rho_u-1)\bigr)$. It is also at least $(C-c(v))\Prob(v\in R)=(C-c(v))\frac{C+1}N\rho_v$. Therefore
+Here we used that $c(v)\le C$ and $d(v)\ge1$. By the monotonicity of $\rho$ we have $\eta_v\ge1$, with equality if $c(v)=C$ and $d(v)=D$. The expected value of $C+1-|R|$ is $\frac{C+1}N\bigl(N-\sum_u\eta_u\bigr)=\frac{C+1}N\bigl(\varepsilon-\sum_u(\eta_u-1)\bigr)$. It is also at least $(C-c(v))\Prob(v\in R)=(C-c(v))\frac{C+1}N\eta_v$. Therefore
 \[
-\varepsilon\ \ge\ \sum_{u\in V}(\rho_u-1)+(C-c(v))\rho_v\qquad\text{for every }v\in V .
+\varepsilon\ \ge\ \sum_{u\in V}(\eta_u-1)+(C-c(v))\eta_v\qquad\text{for every }v\in V .
 \]
-Suppose that $c(v)<C$. By monotonicity $\rho_v\ge\frac N{C+1}\cdot\frac{C}{\B(C-1,D)}=\frac{C+D}{C+1}>1$, since $D\ge2$. Then the right-hand side is at least $(\rho_v-1)+\rho_v>1$, a contradiction. So $c(v)=C$ for all $v$, and $d(v)=D$ follows by exchanging the colours.
+Suppose that $c(v)<C$. By monotonicity $\eta_v\ge\frac N{C+1}\cdot\frac{C}{\B(C-1,D)}=\frac{C+D}{C+1}>1$, since $D\ge2$. Then the right-hand side is at least $(\eta_v-1)+\eta_v>1$, a contradiction. So $c(v)=C$ for all $v$, and $d(v)=D$ follows by exchanging the colours.
 \end{proof}
 
-The proof shows more. If $C,D\ge2$ and some vertex has $c(v)<C$, then $\varepsilon\ge2\rho_v-1\ge\frac{2(C+D)}{C+1}-1$. So in a colouring that is not balanced in this sense, the number of missing vertices grows with $D/C$.
+The proof shows more. If $C,D\ge2$ and $c(v)<C$ for some vertex $v$, then $\B(C,D)-|V|=\varepsilon\ge2\eta_v-1\ge\frac{2(C+D)}{C+1}-1$.
 
 \section{Packing cups and caps}\label{pack}
 
-Let $p_1,\dots,p_n$ be points in the plane with increasing $x$-coordinates and no three on a line. We also assume that no two of the lines $p_ip_j$ are parallel. This can be reached by a small perturbation, which changes neither the cups nor the caps. Let $\sigma_{ij}$ be the slope of $p_ip_j$, and let $C$ and $D$ be the largest numbers of edges of a cup and of a cap.
+Let $n\ge2$ and let $p_1,\dots,p_n$ be points in the plane with increasing $x$-coordinates and no three on a line. We also assume that no two of the lines $p_ip_j$ are parallel. This can be reached by a small perturbation, which changes neither the cups nor the caps. Let $\sigma_{ij}$ be the slope of $p_ip_j$, and let $C$ and $D$ be the largest numbers of edges of a cup and of a cap.
 
 Let a slope $t$ increase from $-\infty$ to $\infty$. A cup $p_{i_0},\dots,p_{i_m}$ gives a walker who starts at $p_{i_0}$ and jumps from $p_{i_{k-1}}$ to $p_{i_k}$ at the moment $t=\sigma_{i_{k-1}i_k}$. The slopes of a cup increase, so the jumps come in the right order. A single point is a walker who never jumps. A cap is read from right to left: its walker starts at the last point of the cap and moves to the left. We call several cups \emph{compatible} if two of their walkers are never at the same point at the same time, and we define compatible caps in the same way. In particular, a point can belong to several compatible cups, if they use it at different times. Let $F(r)$ be the largest total number of edges of $r$ compatible cups, and $G(r)$ the same number for $r$ compatible caps, for $0\le r\le n$.
 
@@ -372,9 +372,9 @@ The question about the sum remains open. A proof cannot use three disjoint sets 
 
 \section{Formalization and checks}\label{formal}
 
-Theorem~\ref{main} with the exact probabilities \eqref{prob}, Corollaries~\ref{lym}, \ref{weights}, \ref{hit} and \ref{oneshort}, and the fact that \eqref{prob} is best possible for every colouring with $\B(c,d)$ vertices and paths of at most $c$ and $d$ edges are proved in Lean~4 with Mathlib. Lemma~\ref{step} is proved in the form that there are random disjoint sets $P$ and $Q$ with the stated properties. The formal definitions of path, $c$ and $d$ are the ones above. Probabilities are finite sums of rational numbers, and the random threshold is replaced by a uniform choice from finitely many. The proof uses only the three standard axioms of Lean and no compiled computation. Not formalized are the existence of a planar point set with $\B(c,d)$ points, which is the theorem of \cite{ES35}, the results of Section~\ref{pack}, the remarks, and the statement after the proof of Corollary~\ref{oneshort}.
+Theorem~\ref{main} with the exact probabilities \eqref{prob}, Corollaries~\ref{lym}, \ref{weights}, \ref{hit} and \ref{oneshort}, and the fact that \eqref{prob} is best possible for every colouring with $\B(c,d)$ vertices and paths of at most $c$ and $d$ edges, where $c,d\ge1$, are proved in Lean~4 with Mathlib. Lemma~\ref{step} is proved in the form that there are random disjoint sets $P$ and $Q$ with the stated properties. The formal definitions of path, $c$ and $d$ are the ones above. Probabilities are finite sums of rational numbers, and the random threshold is replaced by a uniform choice from finitely many. The proof uses only the three standard axioms of Lean and no compiled computation. Not formalized are the existence of a planar point set with $\B(c,d)$ points, which is the theorem of \cite{ES35}, the results of Sections~\ref{pack} and~\ref{more}, the remarks, and the statements in the text after Corollaries~\ref{hit} and~\ref{oneshort}.
 
-Separately, we tested the results with exact arithmetic. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For most of them it also computes the whole distribution in the proof of Theorem~\ref{main} and compares it with \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Theorem~\ref{list}, Corollary~\ref{packhit}, Corollary~\ref{extremal} and the remark on levels. No violation was found. Two more programs do the test for three colours and check Theorem~\ref{three}. Only the finite check in the proof of Theorem~\ref{three} depends on a program.
+Separately, we tested the results with exact arithmetic. For all colourings on at most $5$ vertices and for random colourings and random point sets on $6$ to $9$ vertices, a program computes the sets $P$ and $Q$ for every threshold and checks Lemma~\ref{step}. For all colourings on at most $7$ vertices among these, and for one random pair $a,b$ each, it also computes the distribution of $R$ before the last deletion and checks that no probability is smaller than \eqref{prob}. A second program finds $F$ and $G$ for random point sets by going through all sets of occupied points, and checks Corollary~\ref{packhit}, Corollary~\ref{extremal}, the remark on levels, and Theorem~\ref{list} except for the statement on prices, which it checks for $j=C-1$ only. Two more programs do the test for three colours and check Theorem~\ref{three}. No violation was found. Only the finite checks in the proof of Theorem~\ref{three} depend on a program.
 
 The code is at \url{https://github.com/macklpgr/thinning}.
 
@@ -390,8 +390,8 @@ The mathematics and the text were produced by AI agents run by the authors. The 
 \bibitem{GP} J.~E.~Goodman and R.~Pollack, \emph{On the combinatorial classification of nondegenerate configurations in the plane}, J. Combin. Theory Ser. A \textbf{29} (1980), 220--235.
 \bibitem{G} C.~Greene, \emph{Some partitions associated with a partially ordered set}, J. Combin. Theory Ser. A \textbf{20} (1976), 69--79.
 \bibitem{GK} C.~Greene and D.~J.~Kleitman, \emph{The structure of Sperner $k$-families}, J. Combin. Theory Ser. A \textbf{20} (1976), 41--68.
-\bibitem{LYM} M.~Grenfell and W.~Klopp, \emph{An LYM inequality for cups and caps}, preprint, 24 December 2026, hexagon:2612.07322.
-\bibitem{spirals} D.~Askey, M.~Grenfell and W.~Klopp, \emph{An exact Erd\H{o}s--Szekeres theorem for spirals}, preprint, 24 December 2026, hexagon:2612.07346.
+\bibitem{LYM} M.~Grenfell and W.~Klopp, \emph{An LYM inequality for cups and caps}, preprint, 24 December 2026, hexagon:2612.07322. \url{https://github.com/macklpgr/cups-caps}.
+\bibitem{spirals} D.~Askey, M.~Grenfell and W.~Klopp, \emph{An exact Erd\H{o}s--Szekeres theorem for spirals}, preprint, 24 December 2026, hexagon:2612.07346. \url{https://github.com/macklpgr/spirals}.
 \bibitem{T} Claude (operator Z.~Bar Yochay, Tarab AI), \emph{Localized Erd\H{o}s--Szekeres inequalities for convex polygons}, version 1.0.0, 19 December 2026. \url{https://github.com/tarab-ai/cp-erdos-szekeres-localized}.
 \bibitem{MS} G.~Moshkovitz and A.~Shapira, \emph{Ramsey theory, integer partitions and a new proof of the Erd\H{o}s--Szekeres theorem}, Adv. Math. \textbf{262} (2014), 1107--1129.
 \end{thebibliography}

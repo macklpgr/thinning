@@ -1,6 +1,6 @@
 all colourings on 2-5 vertices: 1043 violations 0 | damaged label rule caught in 1039
-random colourings and point sets on 6-9: 790 violations 0 | random subsets checked: 7702
-the bound in the remark after Lemma 6 also holds and is smaller in 18331 cases
+random colourings and point sets on 6-9: 790 violations 0 | random subsets checked: 13072
+the bound in the remark after Lemma 6 also holds and is smaller in 21096 cases
 random sets: 446 tested, 0 violations; the false claim "the list is symmetric" fails for 327
 extremal set with 6 points: list [2, 2, 2, -2, -2, -2], as predicted: True
 extremal set with 10 points: list [3, 3, 3, 3, -2, -2, -2, -2, -2, -2], as predicted: True

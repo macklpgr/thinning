@@ -98,7 +98,7 @@ def run(col,n,deep):
             deep_sets+=1
 for n in (2,3,4,5):
     T=list(itertools.combinations(range(n),3))
-    for m in range(1<<len(T)): run({t:m>>i&1 for i,t in enumerate(T)},n,n<5 or m%8==0)
+    for m in range(1<<len(T)): run({t:m>>i&1 for i,t in enumerate(T)},n,True)
 print('all colourings on 2-5 vertices:',tests,'violations',bad,'| damaged label rule caught in',mut); sys.stdout.flush()
 t0,b0=tests,bad
 for n,k in ((6,500),(7,200),(8,70),(9,20)):
