@@ -16,7 +16,7 @@ For three colours the natural analogue of the theorem is false: the paper gives 
 
 None of this improves the known bounds for convex polygons.
 
-- [The paper](paper/main.pdf) ([source](paper/main.tex))
+- The paper: [hexagon:2612.08922](https://hexagonmath.org/2612.08922), [PDF](paper/main.pdf), [source](paper/main.tex)
 - [The Lean proof](lean/Thinning.lean). The main statements are `thinning` (the theorem), `sharp_eq` (best possible), `localized` (the LYM inequality), `weighted_transversal` and `transversal` (few vertices meet all longest paths) and `one_short`
 - Tests: [thinning.py](check/thinning.py), [packing.py](check/packing.py), [three.py](check/three.py), [colours.cpp](check/colours.cpp), with their [output](check/output.txt)
 
